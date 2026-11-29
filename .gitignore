@@ -16,6 +16,20 @@ ResumenProduccionSKP/
 # Excepción: tablas agregadas que sí documentamos (sin datos por rollo)
 !outputs/tablas/*.csv
 !docs/plan_de_analisis.md
+!docs/literatura_bending.md
+!docs/decisiones_respaldadas.md
+!docs/revision_independiente.md
+!docs/pregunta_integrada.md
+!docs/literatura_pregunta_integrada.md
+!docs/revision_pregunta_integrada.md
+!docs/metodos_y_modelos.md
+!docs/revision_metodos.md
+# notebooks ejecutados por `python -m src.reproducir --copia-notebooks`
+outputs/notebooks_ejecutados/
+# copia de trabajo de una versión anterior, más larga, del artículo (no se compila)
+articulo/secciones_version_larga/
+# PDF de la literatura: no se suben mientras no se confirme la licencia de cada uno
+referencias/
 
 # --- Entorno ---
 .venv/
