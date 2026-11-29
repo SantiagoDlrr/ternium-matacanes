@@ -116,16 +116,17 @@ def _fila(r: pd.Series, y: str, extra: dict) -> dict:
 
 
 def contrastes(d: pd.DataFrame, xs: list[str], juntas: bool, fe: str = FE, cluster: str = CLUSTER,
-               resultados: list[str] | None = None, controles: list[str] | None = None) -> pd.DataFrame:
+               resultados: list[str] | None = None, controles: list[str] | None = None,
+               cluster2: str | None = None) -> pd.DataFrame:
     """Cada resultado contra cada exposición (por separado o juntas), con efectos fijos y errores agrupados."""
     filas, controles = [], controles or []
     for y in resultados or list(RESULTADOS):
         if juntas:
-            r = inf.fe_ols(d, y, [*xs, *controles], fe, cluster)
+            r = inf.fe_ols(d, y, [*xs, *controles], fe, cluster, cluster2)
             filas += [_fila(q, y, {}) for _, q in r[r["variable"].isin(xs)].iterrows()]
         else:
             for x in xs:
-                filas.append(_fila(inf.fe_ols(d, y, [x, *controles], fe, cluster).iloc[0], y, {}))
+                filas.append(_fila(inf.fe_ols(d, y, [x, *controles], fe, cluster, cluster2).iloc[0], y, {}))
     t = pd.DataFrame(filas)
     t = pd.concat([t, inf.bh(t["p"])], axis=1)
     return t
@@ -280,3 +281,45 @@ def dentro_tanda_mc4(d: pd.DataFrame) -> pd.DataFrame:
     c1 = contrastes(x, list(CRITERIOS), False, fe="celda_tanda_mc4").assign(familia="criterios")
     c2 = contrastes(x, list(CONTINUAS), True, fe="celda_tanda_mc4").assign(familia="continuas")
     return pd.concat([c1, c2], ignore_index=True)
+
+
+def dos_agrupaciones(d: pd.DataFrame) -> pd.DataFrame:
+    """Post hoc (bitácora v2.6): los contrastes con errores agrupados por las dos tandas a la vez (MC4 y Skinpass).
+
+    Compara la lectura (¿el intervalo excluye el cero?) con la del agrupamiento principal, solo por tanda del Skinpass."""
+    filas = []
+    for xs, juntas, familia in [(list(CRITERIOS), False, "criterios"), (list(CONTINUAS), True, "continuas")]:
+        base = contrastes(d, xs, juntas)
+        dos = contrastes(d, xs, juntas, cluster2="Programa")
+        m = dos.merge(base[["resultado", "exposicion", "ic_inf", "ic_sup"]], on=["resultado", "exposicion"], suffixes=("", "_una_via"))
+        excl = lambda lo, hi: (lo > 0) | (hi < 0)
+        m["cambia_lectura"] = excl(m["ic_inf"], m["ic_sup"]) != excl(m["ic_inf_una_via"], m["ic_sup_una_via"])
+        m["ancho_relativo"] = (m["ic_sup"] - m["ic_inf"]) / (m["ic_sup_una_via"] - m["ic_inf_una_via"])
+        filas.append(m.assign(familia=familia))
+    return pd.concat(filas, ignore_index=True)
+
+
+def periodo(d: pd.DataFrame) -> dict:
+    """Cómo cambian los registros durante el año, por mes de proceso en el Skinpass (alimenta el artículo)."""
+    mes = d["fecha_skp"].dt.month
+    insp = d["d_inspector"]
+    tardio = mes >= 10
+
+    def fraccion(grupo: pd.Series) -> float:
+        medias = insp.groupby(grupo).transform("mean")
+        return float(((medias - insp.mean()) ** 2).sum() / ((insp - insp.mean()) ** 2).sum())
+
+    g = d.assign(mes=mes).groupby("mes")
+    por_mes = pd.DataFrame({
+        "rollos": g.size(), "inspector": g["d_inspector"].mean(), "enrollado": g["d_enrollado"].mean(),
+        "forma": g["d_forma"].mean(), "superficie": g["d_superficie"].mean(), "retenido": g["d_retenido"].mean(),
+        "absY": g["abs_y"].mean(), "Y_mediana": g["y_corr"].median(), "mala_cond": 100 * g["mala_condicion"].mean()})
+    return {
+        "pct_defectos_inspector_en_oct_dic": float(100 * insp[tardio].sum() / insp.sum()),
+        "pct_rollos_en_oct_dic": float(100 * tardio.mean()),
+        "tasa_ene_sep": float(insp[~tardio].mean()), "tasa_oct_dic": float(insp[tardio].mean()),
+        "fraccion_explicada_por_periodo": fraccion(tardio), "fraccion_explicada_por_mes": fraccion(mes),
+        "por_mes": {str(int(k)): {c: (int(v) if c == "rollos" else round(float(v), 3)) for c, v in r.items()}
+                    for k, r in por_mes.iterrows()},
+    }
+

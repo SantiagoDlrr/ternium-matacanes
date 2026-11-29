@@ -144,14 +144,19 @@ def _demean(v: np.ndarray, cod: np.ndarray) -> np.ndarray:
     return v - _medias(v, cod)
 
 
-def fe_ols(df: pd.DataFrame, y: str, xs: list[str], fe: str, cluster: str) -> pd.DataFrame:
+def fe_ols(df: pd.DataFrame, y: str, xs: list[str], fe: str, cluster: str, cluster2: str | None = None) -> pd.DataFrame:
     """OLS con efectos fijos de ``fe`` (within) y errores agrupados por ``cluster`` (CR1).
 
     Se eliminan las celdas con un solo rollo (no aportan variación dentro de celda). La
     corrección de grados de libertad cuenta los efectos fijos absorbidos (no están
     anidados en los grupos), lo que es conservador.
+
+    Con ``cluster2`` los errores se agrupan en dos vías (Cameron y Miller, 2015): la varianza es la de
+    ``cluster`` más la de ``cluster2`` menos la de su intersección, y los grados de libertad del
+    intervalo son los del agrupamiento con menos grupos. Devuelve también el error estándar clásico
+    (``se_mco``), que es el que usa el valor de robustez de Cinelli y Hazlett.
     """
-    x = df.dropna(subset=[y, *xs, fe, cluster]).copy()
+    x = df.dropna(subset=[y, *xs, fe, cluster, *([cluster2] if cluster2 else [])]).copy()
     x = x[x.groupby(fe, observed=True)[y].transform("size") > 1]
     cod = pd.factorize(x[fe])[0]
     Y = _demean(x[y].to_numpy(float), cod)
@@ -161,20 +166,30 @@ def fe_ols(df: pd.DataFrame, y: str, xs: list[str], fe: str, cluster: str) -> pd
     xtx_inv = np.linalg.inv(X.T @ X)
     beta = xtx_inv @ X.T @ Y
     u = Y - X @ beta
-    gcod = pd.factorize(x[cluster])[0]
-    G = gcod.max() + 1
-    scores = np.zeros((G, k))
-    np.add.at(scores, gcod, X * u[:, None])
-    meat = scores.T @ scores
     df_resid = n - k - n_fe
-    c = (G / (G - 1)) * ((n - 1) / df_resid)
-    V = c * xtx_inv @ meat @ xtx_inv
+
+    def _var_agrupada(codigos: np.ndarray) -> tuple[np.ndarray, int]:
+        g = int(codigos.max()) + 1
+        scores = np.zeros((g, k))
+        np.add.at(scores, codigos, X * u[:, None])
+        c = (g / (g - 1)) * ((n - 1) / df_resid)
+        return c * xtx_inv @ (scores.T @ scores) @ xtx_inv, g
+
+    V, G = _var_agrupada(pd.factorize(x[cluster])[0])
+    if cluster2:
+        V2, G2 = _var_agrupada(pd.factorize(x[cluster2])[0])
+        V12, _ = _var_agrupada(pd.factorize(x[cluster].astype(str) + "|" + x[cluster2].astype(str))[0])
+        V_dos = V + V2 - V12
+        # si la resta deja una varianza no positiva (puede pasar en muestras finitas), se usa la mayor de una vía
+        V = V_dos if np.all(np.diag(V_dos) > 0) else np.where(np.diag(V2)[:, None] > np.diag(V)[:, None], V2, V)
+        G = min(G, G2)
     se = np.sqrt(np.diag(V))
+    se_mco = np.sqrt((u @ u) / df_resid * np.diag(xtx_inv))
     tval = beta / se
     tcrit = stats.t.ppf(0.975, G - 1)
     sd_within = X.std(axis=0)
     out = pd.DataFrame({
-        "variable": xs, "coef": beta, "se": se, "t": tval,
+        "variable": xs, "coef": beta, "se": se, "t": tval, "se_mco": se_mco, "t_mco": beta / se_mco,
         "p": 2 * stats.t.sf(np.abs(tval), G - 1),
         "ic_inf": beta - tcrit * se, "ic_sup": beta + tcrit * se,
         "sd_dentro_celda": sd_within, "efecto_por_sd": beta * sd_within,

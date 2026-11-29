@@ -205,6 +205,15 @@ def cifras(c: dict) -> dict:
             k = f"Tm{RES[r['resultado']]}{EXPO[r['exposicion']]}" + ("Cont" if r["familia"] == "continuas" else "")
             nd = 2 if r["resultado"].startswith("d_") else 1
             m[k], m[k + "IC"], m[k + "Abs"] = fmt(r["efecto"], nd), _ic(r["ic_inf"], r["ic_sup"], nd), fmt(abs(r["efecto"]), nd)
+    # comprobaciones post hoc de la bitácora v2.6
+    dv = _leer("integrada_dos_agrupaciones.csv")
+    m["NDvContrastes"], m["NDvCambian"] = str(len(dv)), str(int(dv["cambia_lectura"].sum()))
+    m["DvAnchoMin"], m["DvAnchoMax"] = fmt(dv["ancho_relativo"].min(), 2), fmt(dv["ancho_relativo"].max(), 2)
+    paro = _leer("experimento_regla_paro.csv").set_index("multiplo_de_la_tasa")
+    m["ExpParoFalsaAlarma"] = fmt(paro.loc[1.0, "prob_activar_pct"], 1)
+    m["ExpParoDetectaDoble"], m["ExpParoDetectaTriple"] = fmt(paro.loc[2.0, "prob_activar_pct"], 0), fmt(paro.loc[3.0, "prob_activar_pct"], 0)
+    m["ExpParoRollosBrazo"], m["ExpParoSemanas"] = f"{int(paro.loc[1.0, 'rollos_brazo_semana']):,}", str(int(paro.loc[1.0, "semanas"]))
+    m["ExpParoTasaDoble"] = fmt(paro.loc[2.0, "tasa_brazo_recentrado_pct"], 1)
     ar = _leer("integrada_arrastre.csv")
     a = ar[ar["exposicion"].eq("c3_temp")].set_index("ajuste")
     m["RetTempAjDictamen"] = fmt(a.loc["+ dictamen del MC4", "efecto"])

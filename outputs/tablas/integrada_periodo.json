@@ -3,8 +3,8 @@
   "pct_rollos_en_oct_dic": 20.116552222623778,
   "tasa_ene_sep": 1.9397161115195385,
   "tasa_oct_dic": 20.166180103301144,
-  "fraccion_explicada_por_periodo": 0.10087866561971048,
-  "fraccion_explicada_por_mes": 0.10323603000359394,
+  "fraccion_explicada_por_periodo": 0.10087866561971054,
+  "fraccion_explicada_por_mes": 0.10323603000359374,
   "por_mes": {
     "1": {
       "rollos": 3722,

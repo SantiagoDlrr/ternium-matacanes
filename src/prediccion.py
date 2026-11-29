@@ -174,3 +174,52 @@ def sensibilidad_recentrado(d: pd.DataFrame, pendiente: float, n_splits: int = 5
                       "real_no_cambia": (te["y_corr"] - m).abs().mean(),
                       "real_sigue_al_preset": (te["y_corr"] - (1 - pendiente) * m).abs().mean()})
     return pd.DataFrame(filas)
+
+
+def curva_recentrado(d: pd.DataFrame, fracciones=tuple(np.round(np.arange(0, 1.01, 0.1), 1)), n_splits: int = 5) -> pd.DataFrame:
+    """Baja de |Y| fuera de muestra al sumar al preset una fracción de la mediana histórica (bitácora v2.6).
+
+    Si la baja es máxima con una fracción menor que 1, restar la mediana completa se pasa: las medianas por
+    producto × dimensión, calculadas con pocos rollos, están sobreajustadas."""
+    from sklearn.model_selection import GroupKFold
+
+    filas = []
+    for k, (i_tr, i_te) in enumerate(GroupKFold(n_splits=n_splits).split(d, groups=d["programa_skp"])):
+        tr, te = d.iloc[i_tr], d.iloc[i_te]
+        med = tr.groupby(["producto", "dimension"])["y_corr"].median()
+        m = pd.Series(med.reindex(pd.MultiIndex.from_frame(te[["producto", "dimension"]])).to_numpy(), index=te.index)
+        m = m.fillna(tr["y_corr"].median())
+        base = te["y_corr"].abs().mean()
+        for f in fracciones:
+            filas.append({"particion": k + 1, "fraccion": float(f), "baja_kN": base - (te["y_corr"] - f * m).abs().mean()})
+    t = pd.DataFrame(filas)
+    return t.groupby("fraccion")["baja_kN"].agg(baja_media="mean", baja_de="std").reset_index()
+
+
+def calibrar_regla_paro(p_base: float, rollos_brazo_semana: int, semanas: int, umbral_pp: float = 1.0,
+                        consecutivas: int = 2, multiplos=(1.0, 2.0, 3.0), replicas: int = 10_000,
+                        semilla: int = 20251115) -> pd.DataFrame:
+    """Probabilidad de que la regla de paro se active durante el experimento, por simulación (bitácora v2.6).
+
+    Regla: la tasa semanal de defecto del brazo recentrado supera a la del otro en más de ``umbral_pp`` puntos
+    porcentuales ``consecutivas`` semanas seguidas. ``multiplos`` es cuánto se multiplica la tasa del brazo
+    recentrado (1 = sin diferencia real: falsa alarma)."""
+    rng = np.random.default_rng(semilla)
+    filas = []
+    for mult in multiplos:
+        a = rng.binomial(rollos_brazo_semana, p_base, size=(replicas, semanas)) / rollos_brazo_semana
+        b = rng.binomial(rollos_brazo_semana, min(p_base * mult, 1.0), size=(replicas, semanas)) / rollos_brazo_semana
+        supera = (b - a) * 100 > umbral_pp
+        racha = np.zeros(replicas, dtype=int)
+        activa = np.zeros(replicas, dtype=bool)
+        primera = np.full(replicas, np.nan)
+        for s in range(semanas):
+            racha = np.where(supera[:, s], racha + 1, 0)
+            nueva = (racha >= consecutivas) & ~activa
+            primera[nueva] = s + 1
+            activa |= nueva
+        filas.append({"multiplo_de_la_tasa": mult, "tasa_brazo_recentrado_pct": 100 * min(p_base * mult, 1.0),
+                      "prob_activar_pct": 100 * activa.mean(), "semana_mediana_de_activacion": float(np.nanmedian(primera)) if activa.any() else np.nan,
+                      "rollos_brazo_semana": rollos_brazo_semana, "semanas": semanas, "replicas": replicas})
+    return pd.DataFrame(filas)
+

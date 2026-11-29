@@ -132,6 +132,8 @@ def _ampliar(add) -> None:
           filtro=lambda d: d["ajuste"].ne("sin ajuste"))
     contr("integrada_fisico_contrastes.csv", "8.G post hoc: defecto físico", extra="familia")
     contr("integrada_solo_celdas_con_defecto.csv", "8.G post hoc: solo celdas con algún defecto")
+    if (TABLAS_DIR / "integrada_dos_agrupaciones.csv").exists():
+        contr("integrada_dos_agrupaciones.csv", "8.G post hoc: errores agrupados por las dos tandas", extra="familia")
     if (TABLAS_DIR / "integrada_dentro_tanda_mc4.csv").exists():
         contr("integrada_dentro_tanda_mc4.csv", "8.G post hoc: dentro de la misma tanda del MC4", extra="familia")
     for _, r in _leer("integrada_comprobacion_enrollado.csv").iterrows():

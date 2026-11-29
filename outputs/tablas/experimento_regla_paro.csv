@@ -1,0 +1,4 @@
+multiplo_de_la_tasa,tasa_brazo_recentrado_pct,prob_activar_pct,semana_mediana_de_activacion,rollos_brazo_semana,semanas,replicas
+1.0,1.3846223346584747,5.59,4.0,468,7,10000
+2.0,2.7692446693169495,92.9,3.0,468,7,10000
+3.0,4.153867003975424,99.98,2.0,468,7,10000
