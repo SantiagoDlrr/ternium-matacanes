@@ -219,5 +219,5 @@ aspectos destacados (*highlights*), sin número de página, como pide la revista
 
 ## Versión del artículo
 
-La versión del código que corresponde al artículo entregado tiene la etiqueta `entrega-final`:
-`git checkout entrega-final`.
+La versión del código que corresponde al artículo entregado tiene la etiqueta `articulo-final`:
+`git checkout articulo-final`.
