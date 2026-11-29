@@ -1,115 +1,78 @@
 \section{Discusión}
 \label{sec:discusion}
 
-Organizamos la discusión en cuatro hallazgos. Para cada uno decimos qué encontramos, qué implica para la decisión de
-Ternium, qué no implica y qué dato o experimento cerraría la brecha. Los cuatro viven en los dos primeros peldaños de
-la escalera de afirmaciones: \emph{observamos} y \emph{se asocia, ajustando por}.
+Para cada hallazgo decimos qué encontramos, qué implica para la decisión de Ternium, qué no implica y qué lo cerraría.
+Los cuatro son descripciones (\emph{observamos}) o asociaciones ajustadas (\emph{se asocia, ajustando por}); ninguno es
+un efecto.
 
-\subsection{H1. La corrección depende más del programa, o del periodo, que del producto}
-\emph{Qué encontramos.} Por encima del azar, el programa del Skinpass explica \ExcesoPrograma~puntos de la variación de
-la corrección de bending \ExcesoProgramaIC, el producto \ExcesoProducto{} \ExcesoProductoIC{} y la dimensión
-\ExcesoDimension; el predominio del programa se mantiene si entra antes que el producto y en las \NVariantes{}
-alternativas de depuración y agrupación y agrupación. Agrupar por día da casi lo mismo que por programa (\VCuatroExcesoDia{} puntos).
+\paragraph{H1. La condición de llegada y la corrección varían más entre tandas que entre productos}
+\emph{Encontramos} que en la corona de llegada el producto explica \LlCoronaProducto{} puntos por encima del azar, la
+dimensión \LlCoronaDimension{} y la tanda del MC4 \LlCoronaTanda; en la corrección de bending, el producto
+\ExcesoProducto, la dimensión \ExcesoDimension{} y la tanda del Skinpass \ExcesoPrograma, más que producto y dimensión
+juntos. \emph{Implica} que dos rollos del mismo producto pueden llegar distintos y pedir correcciones distintas según
+la tanda: la fuente más grande de lo que queda por corregir con la receta de hoy no es el producto, sino algo que
+cambia de una tanda a otra, como el estado de los rodillos, el operador o la mezcla de pedidos, y la literatura da una
+razón física para esperar que la tanda importe~\cite{yamaguchi2016,schlang1999}. \emph{No implica} que la tanda cause
+la corrección: la tanda y el día son casi indistinguibles (\VCuatroExcesoDia{} contra \VCuatroExcesoProg{} puntos), así
+que hay que leer ``tanda o periodo''. Tampoco dice qué pasaría con una receta por producto: la corrección se mide sobre
+el preset vigente, que ya cambia en parte con el producto, y que los productos difieran poco en \emph{nivel} no dice si
+difieren en \emph{respuesta}, es decir, si el mismo cambio de receta tendría efectos distintos en cada uno. Ni implica
+que reducir la corrección mejore la calidad, porque no hay planeza de salida. \emph{Lo cerraría} registrar la campaña
+de rodillos y los cambios de receta, y el experimento de la sección~\ref{sec:experimento}, que bloquea la tanda en
+lugar de estimarla.
 
-\emph{Qué implica.} Una receta por producto podría absorber, como máximo, la parte sistemática de la corrección que
-viaja con el producto: \ExcesoProducto{} puntos de su suma de cuadrados por encima del azar (\ExcesoProdDim{} con la
-dimensión). La parte más grande cambia de un programa a otro o de un día a otro, y ninguna receta por producto la
-absorbería. Para decidir, lo que más pesa es qué cambia entre programas: el rodillo de trabajo, el operador, la mezcla
-de pedidos del periodo o el estado de los medidores.
+\paragraph{H2. No detectamos que la condición de llegada se note en lo que registra el Skinpass}
+\emph{Encontramos} que, dentro del mismo producto, dimensión y mes, ninguno de los \NCtPrincipales{} contrastes cumple
+la regla fijada, y que la regresión logística llega a la misma lectura. La corona sí se asocia con la corrección
+(\CcYCoronaAbs~kN más negativa por punto porcentual, \CcYCoronaIC), con el signo físico esperado, pero es pequeña frente
+a una desviación estándar de \YDE~kN y frágil ante confusión no medida. \emph{Implica} que, con los registros actuales,
+saber cómo salió el rollo del MC4 da poca información para anticipar lo que el Skinpass corregirá o registrará; es
+coherente con lo que Ternium indicó sobre la cuña. Entre los indicadores no detectamos un compromiso: la corona va con
+más corrección y, si acaso, con menos defectos de inspector. \emph{No implica} que no exista un efecto: no encontrarlo
+no lo prueba~\cite{lakens2017}, y solo podemos decir qué aumentos de defectos quedan descartados por cada intervalo. La
+literatura sí espera que la cuña y la mala planeza se noten~\cite{aoe2021,charlier2002}; puede que la tensión de la
+línea corrija el desvío~\cite{aoe2021} o que el inspector deje pasar defectos raros~\cite{see2012}. \emph{Lo cerraría}
+medir la planeza a la entrada y a la salida del Skinpass.
 
-\emph{Qué no implica.} No implica que el programa cause la corrección: con estos datos, el programa y el día son casi
-indistinguibles, por lo que escribimos ``programa o periodo''. Tampoco implica que los productos respondan distinto a la
-receta. Que un producto necesite en promedio una corrección distinta es una diferencia de \emph{nivel}; que necesite
-una receta distinta exige una diferencia de \emph{respuesta}, es decir, que el mismo cambio de receta tenga efectos
-distintos en productos distintos, y eso no se observa en datos donde la receta casi no varía dentro de producto. Por
-último, no implica que reducir la corrección mejore la calidad: el Skinpass no registra planeza de salida.
+\paragraph{H3. Varias etiquetas de calidad repiten otra columna o registran algo distinto de un defecto}
+\emph{Encontramos} que \NAuReglas{} de \NAuCasos{} casos cumplen el criterio de regla: los dos defectos de peso y,
+\emph{post hoc}, el dictamen del MC4 y la retención en el Skinpass, que se obtienen con una pregunta sobre la calidad de
+sus propios defectos. El defecto de espesor aparece en \PctDefEspesor\,\% de los rollos y no se puede comprobar con el
+resumen por rollo. El registro de ``tensión de enrollado'' no existe antes del 19 de septiembre; sin él, el defecto
+físico aparece en \PctFisico\,\% de los rollos, unos \NFisicoPorMes{} al mes. \emph{Implica} que ninguna de las
+etiquetas auditadas sirve hoy, tal como está, para juzgar una receta: el dictamen y la retención no agregan información
+a sus defectos, la retención refleja sobre todo lo que el rollo traía, y el ``defecto de inspector'' cambió de
+significado en septiembre. El defecto físico es el candidato más limpio, pero es raro. \emph{No implica} que los
+defectos de espesor, ancho o temperatura sean ruido, ni que la comprobación de enrollado carezca de valor: su resultado
+es la medición más directa de un problema de enrollado que hay en los datos. Que ese registro sea una comprobación es
+una inferencia nuestra (\ref{sec:anexo-supuestos}). \emph{Lo cerraría} la revisión a ciegas de la
+sección~\ref{sec:experimento} y que el sistema distinga un defecto del resultado de una comprobación.
 
-\emph{Qué lo cerraría.} El registro, por rollo, de la campaña de rodillos de trabajo (hoy solo el identificador del
-rodillo), de los cambios de receta con su fecha de vigencia y de los ajustes manuales del operador con su motivo
-permitiría separar el programa del periodo. El experimento de la sección~\ref{sec:experimento} bloquea ese efecto en
-lugar de estimarlo.
+\paragraph{H4. Lo que se sabe al salir del MC4 no anticipa la corrección mejor que la media del producto}
+\emph{Encontramos} que el modelo con las variables del MC4 tiene un error de \PvMCAgr~kN al validar por tanda, contra
+\PvRefProductoAgr~kN de la media del producto (comparación \emph{post hoc}), y que la corrección mediana no es cero
+(\YMediana~kN). \emph{Implica} que un modelo más flexible agregó muy poco a una regla simple, y sugiere una hipótesis
+barata de probar: que el preset arranca, en promedio, lejos de donde el lazo termina. \emph{No implica} que la
+corrección sea impredecible con otros datos, ni que un preset más cercano mejore la calidad: la ganancia, si la hay,
+estaría en la punta del rollo~\cite{ogasahara2020}, que el resumen por rollo no separa, y en el Skinpass que estudiaron
+Charlier et al.~\cite{charlier2002} reducir el error del preset acortó el transitorio, pero la planeza medida fue peor
+en promedio. \emph{Lo cerraría} el experimento, con la planeza de salida medida.
 
-\subsection{H2. La corona del MC4 se asocia con la corrección, pero poco y de forma frágil}
-\emph{Qué encontramos.} Dentro de producto, dimensión y mes, un punto porcentual más de corona relativa se asocia con
-una corrección \PendCorona~kN más negativa \PendCoronaIC, con el signo que predice el argumento mecánico. El control
-negativo no responde, la dirección sobrevive a \NVariantes{} alternativas y el preset no reacciona a la corona. Pero el
-efecto es pequeño: del percentil 10 al 90 de la corona la corrección cambia \VDosCambio~kN, frente a una desviación
-estándar de \YDEAsoc~kN. Además es frágil: un confusor no medido con 1/\CHUnoEntre{} de la fuerza del producto bastaría
-para anularlo.
-
-\emph{Qué implica.} La forma con que el rollo sale del MC4 lleva poca información útil para fijar el preset del
-Skinpass. Ajustar el preset por la corona movería la corrección unos pocos kN, una fracción pequeña del trabajo que
-hoy hace el lazo (\ExpAbsY~kN de $|\Y|$ promedio).
-
-\emph{Qué no implica.} No es un efecto causal, y la fragilidad lo impide aún más que de costumbre: la planeza de
-entrada y el estado de los rodillos del MC4 influyen tanto en la corona como en lo que el lazo necesita corregir. Tampoco
-implica que la corona no importe para la planeza final: el lazo compensa la forma de entrada, y lo que medimos es cuánto
-la compensó, no si la compensación fue suficiente.
-
-\emph{Qué lo cerraría.} Una medición de planeza a la entrada del Skinpass, que hoy no existe, convertiría a la principal
-variable no medida del diagrama en una variable observada.
-
-\subsection{H3. No se detectan diferencias de respuesta entre productos}
-\emph{Qué encontramos.} De los \NProdHet{} productos con al menos 300 rollos, \NProdNeg{} tienen una pendiente
-corona~$\rightarrow$~$\Y$ negativa como la global, pero ninguno se distingue de cero tras controlar la tasa de
-descubrimientos falsos y los intervalos se traslapan ampliamente.
-
-\emph{Qué implica.} Con estos datos no hay evidencia de que algún producto reaccione a la forma de entrada de manera
-distinta a los demás. Es la única forma de interacción que podemos estimar, y no aparece.
-
-\emph{Qué no implica.} No demuestra que los productos respondan igual: con intervalos de este ancho, la ausencia de
-evidencia no es evidencia de equivalencia, que exigiría fijar un margen de equivalencia de antemano~\cite{wellek2010}.
-Los productos de los extremos de la Fig.~\ref{fig:productos} son los peores candidatos para una receta especial: con
-\NProdHet{} comparaciones, el más extremo sobrestima su efecto por la maldición del optimizador~\cite{smith2006}.
-
-\emph{Qué lo cerraría.} Variación deliberada del preset dentro de producto, que solo puede venir de un experimento.
-
-\subsection{H4. La información previa al Skinpass no anticipa la corrección mejor que una receta por producto}
-\emph{Qué encontramos.} El modelo de gradient boosting baja el error absoluto medio \PredMAEDifGrupo~kN respecto a la
-media por producto y dimensión en la validación agrupada, pero es peor en la temporal, y los dos explican menos del
-10\,\% de la variación fuera de muestra. Lo que el modelo usa es, sobre todo, el producto. Recentrar el preset con la
-mediana histórica bajaría $|\Y|$ unos \ExpDeltaA~kN; casi todo eso (\ExpDeltaGlobal~kN) se logra con una sola mediana
-global, y diferenciar por producto agregaría \ExpDeltaDif~kN.
-
-\emph{Qué implica.} Optimizar el preset con un modelo más flexible sobre la información previa al Skinpass agregaría muy
-poco a una receta por producto, y una receta por producto agregaría muy poco a recentrar la receta única. Lo que sí
-sugieren los datos es que la receta vigente está desplazada (la corrección mediana es de \YMediana~kN), y esa es una
-hipótesis operativa que vale la pena probar.
-
-\emph{Qué no implica.} No implica que la corrección sea impredecible con otros datos; el modelo no conoce la planeza de
-entrada ni el estado de los rodillos. Tampoco implica que un preset recentrado mejore la calidad: el lazo corrige de
-todos modos, y la ganancia, si la hay, estaría en el tramo de cabeza del rollo, antes de que el lazo converja. Los datos
-resumidos por rollo no separan ese tramo.
-
-\emph{Qué lo cerraría.} El experimento de la sección~\ref{sec:experimento}, con planeza de salida medida durante su
-ejecución.
-
-\subsection{Relación con la literatura}
+\paragraph{Relación con la literatura}
 Los resultados coinciden con la advertencia de Box~\cite{box1966}: las variables latentes del proceso, aquí resumidas
-en el programa o el periodo, pesan más que las variables observadas que solemos poner en un modelo, y la asociación de
-la corona sería la conclusión equivocada de un análisis que no la sometiera a sensibilidad. También coinciden con la
-física del temple~\cite{lenard2014} en que la forma de entrada importa (el signo de la asociación es el esperado),
-pero matizan su alcance práctico: en una planta con un lazo de planeza, esa forma deja una huella pequeña en la
-corrección. Y chocan con la expectativa, común en la literatura de aprendizaje automático en manufactura~\cite{wuest2016},
-de que un modelo más flexible extraerá de los datos de proceso lo que una regla simple no ve: con validación por
-programa y por tiempo, la ventaja casi desaparece, como advierten Roberts et al.~\cite{roberts2017}.
+en la tanda, pesan más que las observadas. Chocan con lo que la simulación hace esperar para la cuña~\cite{aoe2021}, y
+no sabemos si es porque la línea la corrige o porque el registro no la capta. Y confirman, con un caso de planta, la
+advertencia sobre la fuga de información~\cite{kaufman2012,kapoor2023}: varias etiquetas que parecen resultados son
+reglas.
 
-\subsection{Limitaciones, escritas como hallazgos}
-\begin{itemize}
-\item \emph{Sin resultado de forma.} El Skinpass no registra planeza. Sus defectos de inspector afectan al
-      \PctDefInspector\,\% de los rollos y el \PctTensionEnrollado\,\% de esos registros son de tensión de enrollado, no
-      de forma; por eso no pudimos usar la calidad de forma como resultado.
-\item \emph{Censura de fin de año.} Solo \PctDicEnSKP\,\% de los rollos de diciembre llega al Skinpass de 2025, y los de
-      diciembre traen más corona (\CoronaRelMedianaDic\,\% contra \CoronaRelMediana\,\%). Sin el corte, la pendiente se
-      acerca a cero y su intervalo lo incluye.
-\item \emph{La receta no es tan única.} El preset es único en el \PctPresetUnicoTodos\,\% de los grupos programa
-      $\times$ producto $\times$ dimensión, pero solo en el \PctPresetUnicoDos\,\% de los que tienen dos o más rollos;
-      \PctPresetCero\,\% de los rollos tiene preset cero y \NPresetAlto{} rollos tienen un preset mayor que el máximo
-      bending real observado. Las unidades del preset son un supuesto (Anexo~\ref{sec:anexo-supuestos}).
-\item \emph{Programa y periodo, indistinguibles.} El día explica \VCuatroExcesoDia{} puntos contra
-      \VCuatroExcesoProg{} del programa.
-\item \emph{Confusión fuerte por pedido.} El producto explica \CHRDRef\,\% de la varianza de la corona dentro de
-      dimensión y mes; cualquier confusor parecido, aunque mucho más débil, cambiaría la conclusión sobre la corona.
-\item \emph{Un año, una planta, un resumen por rollo.} No sabemos qué resume cada valor (promedio, punta u otro) ni
-      separamos el enhebrado del tramo estable.
-\end{itemize}
+\paragraph{Limitaciones, escritas como hallazgos}
+(i)~El Skinpass no registra planeza, y los defectos de forma anotados son \NDefForma{} rollos en el año. (ii)~La tanda
+y el periodo no se distinguen, y el mes cierra el camino del periodo solo a esa resolución; el camino de la tanda del
+MC4 a la planeza de entrada queda abierto con el ajuste principal, aunque comparar dentro de esa tanda no cambia la
+lectura. (iii)~La corrección se mide
+sobre el preset vigente, cuyas unidades son un supuesto. (iv)~Lo que se registra cambia durante el año: sin el mes, los
+rollos con algún criterio de llegada aparentan \RobSinMesInspMala{} puntos más de defecto de inspector. (v)~Solo
+\PctDicEnSKP\,\% de los rollos de diciembre llega al Skinpass de 2025, y traen más corona. (vi)~Los cortes de cuña y
+corona son convenciones del equipo, la regla de lectura se escribió tras una exploración y varios análisis son
+\emph{post hoc}. (vii)~La incertidumbre se agrupa por tanda del Skinpass aunque la llegada se asigna en el MC4. (viii)~Es
+un año, una planta y un resumen por rollo.

@@ -17,6 +17,13 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{microtype}
+\usepackage{etoolbox}
+% elsarticle imprime "Abstract" y "Keywords" en inglés; se cambian al español (si la clase ya usa \abstractname,
+% el parche no encuentra el texto y no hace nada)
+\makeatletter
+\patchcmd{\abstract}{Abstract}{Resumen}{}{}
+\patchcmd{\keyword}{Keywords:}{Palabras clave:}{}{}
+\makeatother
 
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}  % signo menos tipográfico de las cifras generadas
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -41,8 +48,10 @@
 
 \begin{frontmatter}
 
-\title{La corrección de bending del Skinpass depende más del programa que del producto: evidencia de un año
-de rollos ligados entre la laminación en caliente y la laminación de temple}
+\title{La condición con que el rollo llega al Skinpass y lo que este corrige varían más entre tandas que entre
+productos, y varias etiquetas de calidad son reglas: un año de rollos ligados entre la laminación en caliente y la
+de temple\tnoteref{t1}}
+\tnotetext[t1]{Manuscrito preparado con el formato de \emph{Journal of Manufacturing Systems}.}
 
 %% La Entrega I se firmó como "Grupo Matacanes". Si el profesor pide nombres, agregar un \author por integrante.
 \author{Equipo Matacanes}
@@ -66,11 +75,13 @@ bitácora, las tablas agregadas y la tabla completa de \NContrastes{} contrastes
 del equipo; un solo comando (\texttt{python -m src.reproducir}) regenera todas las figuras, tablas y cifras de este
 artículo a partir de los 36 archivos originales.
 
+%% Apéndices antes de las referencias (como en Elsevier) y en dos columnas, para no forzar saltos de página.
+\appendix
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\input{secciones/07_anexos}
+
 \bibliographystyle{elsarticle-num}
 \bibliography{referencias}
-
-\onecolumn
-\appendix
-\input{secciones/07_anexos}
 
 \end{document}

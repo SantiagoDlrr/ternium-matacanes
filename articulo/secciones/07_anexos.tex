@@ -2,48 +2,73 @@
 \label{sec:anexo-diccionario}
 La Tabla~\ref{tab:diccionario} lista las variables que entran al análisis. El diccionario completo del MC4 (76
 variables) está en el repositorio (\texttt{outputs/tablas/diccionario\_razonado.csv}). \emph{Estado}: observado
-(verificado en los datos), inferido (interpretación nuestra) o supuesto (sin confirmación posible; Anexo~\ref{sec:anexo-supuestos}).
+(verificado en los datos), inferido (interpretación nuestra) o supuesto (sin confirmación posible;
+\ref{sec:anexo-supuestos}).
 
-\begin{table}[!h]
+\begin{table*}[tb]
 \centering
-\caption{Diccionario razonado. Fuente: MC4 (archivos MC4\_PSQ) o SKP (archivos SKP\_PSQ). Tipo: especificación (se fija
-antes de producir), medición, etiqueta (la calcula el sistema o la asigna un inspector) o identificador.}
+\caption{Diccionario razonado. Fuente: MC4 o SKP (Skinpass). Tipo: especificación (se fija antes de producir),
+medición, etiqueta (la calcula el sistema o la anota un inspector) o identificador.}
 \label{tab:diccionario}
 \footnotesize
-\begin{tabular}{L{3.2cm}cL{4.4cm}cL{1.8cm}L{2.5cm}c}
+\begin{tabular}{L{3.1cm}cL{3.9cm}cL{1.7cm}L{2.4cm}c}
 \toprule
 Variable (columna) & Fuente & Qué es & Unidad & Tipo & Papel & Estado \\
 \midrule
 Material Salida / Material Entrada & MC4 / SKP & Identificador del rollo; llave de la unión & --- & identificador & llave & observado \\
-Programa & SKP & Tanda de rollos procesados de corrido en el Skinpass (mediana \MedianaRollosPrograma) & --- & identificador & grupo, agrupación de errores & inferido \\
-Rodillo de Trabajo & SKP & Rodillo de trabajo montado (\NRodillos{} rodillos) & --- & identificador & alternativa al programa (R9) & observado \\
-Norma, Grado & MC4 & Estándar del acero y su variante; juntos son el producto & --- & especificación & confusor & observado \\
-Espesor y Ancho Objetivo & MC4 & Dimensión pedida, en rangos & mm & especificación & confusor & observado \\
-Fecha Inicio & MC4 & Inicio de laminación; da el mes y el corte de censura & --- & medición & confusor (periodo) & observado \\
-Corona Salida, Espesor & MC4 & Corona de salida y espesor medido; su cociente es la corona relativa & µm, mm & medición & exposición & supuesto (S6) \\
-Temp Enrollado Real y Obj & MC4 & Temperatura de enrollado real y objetivo & °C & medición / esp. & exposición secundaria & observado \\
+Programa & MC4 & Tanda de laminación del MC4 (\NTandasMC{} en la población) & --- & identificador & nivel de la llegada & inferido \\
+Programa & SKP & Tanda del Skinpass (mediana de \MedianaRollosPrograma{} rollos) & --- & identificador & nivel de $\Y$; agrupa errores & inferido \\
+Rodillo de Trabajo & SKP & Rodillo de trabajo montado (\NRodillos{} rodillos) & --- & identificador & alternativa a la tanda & observado \\
+Norma, Grado & MC4 & Estándar del acero y su variante; juntos son el producto & --- & especificación & nivel; ajuste & observado \\
+Espesor y Ancho Objetivo & MC4 & Dimensión pedida, en rangos & mm & especificación & nivel; ajuste & observado \\
+Fecha Inicio & MC4 / SKP & Inicio de laminación (mes y corte de censura); inicio en el Skinpass & --- & medición & ajuste (periodo) & observado \\
+Corona Salida, Espesor & MC4 & Corona de salida y espesor medido; su cociente es la corona relativa & µm, mm & medición & llegada (principal) & supuesto (S6) \\
+Acuñamiento Salida & MC4 & Cuña de salida & µm & medición & llegada (secundaria) & supuesto \\
+Temp Enrollado Real, Obj, Min, Max & MC4 & Temperatura de enrollado, objetivo y tolerancia & °C & medición / esp. & llegada (secundaria) & observado \\
+Defecto (i), Dictamen (i), Registro Automatico (i) & MC4 & Defectos del rollo, su dictamen y si los puso el sistema & --- & etiqueta & se auditan & observado \\
 Defecto (i) = INCLUSIONES & MC4 & Defecto con origen en el acero & --- & etiqueta & control negativo & observado \\
-Acuñamiento Salida & MC4 & Cuña de salida & µm & medición & comprobación (R7) & supuesto \\
+Dictamen & MC4 & ACEPTADO o RETENIDO & --- & etiqueta & se audita & observado \\
 Preset Bending & SKP & Bending fijado por la receta & kN & especificación & componente de $\Y$ & supuesto (S1, S2) \\
 Bending Prom. Real [kN] & SKP & Bending real promedio aplicado por el lazo & kN & medición & componente de $\Y$ & observado \\
-Fuerza, Tensiones reales & SKP & Fuerza de laminación y tensiones promedio & kN & medición & simultáneas (no entran) & observado \\
-Elongación, Modo Molino & SKP & Elongación lograda; modo fuerza o elongación & \%, --- & medición & indicador secundario & observado \\
-Registro Automatico (i), Linea Origen (i) & SKP & Si el defecto lo puso el sistema y en qué línea nació & --- & etiqueta & define el indicador de inspector & observado \\
-Dictamen & SKP & ACEPTADO, RETENIDO o REPROCESO & --- & etiqueta & indicador secundario & observado \\
-Peso & SKP & Peso de cada pieza; pondera la agregación por rollo & kg & medición & ponderador & observado \\
+Fuerza, Tensiones, Elongación & SKP & Valores reales promedio & kN, \% & medición & simultáneas (no entran) & observado \\
+Defecto (i), Calidad (i), Linea Origen (i), Registro Automatico (i), Observaciones (i) & SKP & Defectos, su calidad, la línea en que nacieron, si los puso el sistema y la nota & --- & etiqueta & resultado; se auditan & observado \\
+Defecto (i) = TENSIÓN DE ENROLLADO & SKP & Registro de una comprobación del enrollado & --- & etiqueta & se audita & inferido (S9) \\
+Dictamen & SKP & ACEPTADO, RETENIDO o REPROCESO & --- & etiqueta & se audita & observado \\
+Peso & MC4 / SKP & Peso del rollo y de cada pieza; pondera la agregación & kg & medición & ponderador; auditoría & observado \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \section{Preguntas al Socio Formador y supuestos}
 \label{sec:anexo-supuestos}
-En la Entrega~I, Ternium respondió dos preguntas: el acuñamiento de un solo lado no es una prioridad operativa (por
-eso salió de la pregunta) y compartió señales de bending del Skinpass de 2026 a 25~Hz, que no coinciden con ningún
-rollo de 2025 y quedaron fuera de alcance. Las demás preguntas (qué resume cada valor, unidades, registro de rodillos,
-reglas automáticas) ya no pueden consultarse; cada una se convirtió en un supuesto explícito con su evidencia y su
-prueba de sensibilidad (Tabla~\ref{tab:supuestos}).
+La Tabla~\ref{tab:preguntas} lista lo que preguntamos o presentamos al Socio Formador y su estado. Las dos primeras
+filas recibieron respuesta en la sesión de avances de la Entrega~I; las demás ya no pueden consultarse, y cada una se
+trató como se indica. Los supuestos, con su evidencia y su prueba de sensibilidad, están en la
+Tabla~\ref{tab:supuestos}.
 
-\begin{table}[!h]
+\begin{table*}[tb]
+\centering
+\caption{Preguntas al Socio Formador, respuesta recibida y cómo se trató cada una en el artículo.}
+\label{tab:preguntas}
+\footnotesize
+\begin{tabular}{cL{5.6cm}L{4.6cm}L{5.6cm}}
+\toprule
+& Pregunta o hallazgo presentado & Respuesta & Cómo se trató \\
+\midrule
+1 & Cerca de 9 de cada 10 rollos salen del MC4 más gruesos del mismo lado: ¿importa? & Ternium indicó que no es una prioridad operativa & La cuña dejó de encabezar el análisis; se reporta como medida secundaria \\
+2 & ¿Pueden compartir datos del Skinpass y cómo se ligan con el MC4? & Señales de bending de 2026 a 25~Hz y, después, los resúmenes por rollo de 2025 & Las señales de 2026 no coinciden con ningún rollo de 2025 y no se usan en ningún análisis; solo muestran que el Skinpass registra el bending a lo largo del rollo. Los resúmenes de 2025 son la base de este artículo \\
+3 & ¿Qué resume cada valor por rollo (promedio, punta, mediana)? ¿En qué unidades están corona y cuña? & Sin respuesta & Supuesto S6; la auditoría muestra que el valor por rollo no reproduce los defectos de espesor \\
+4 & ¿Existe un registro de cambios de rodillos? ¿Una tanda equivale a un juego de rodillos? & Sin respuesta & Supuesto S4; se pide en la lista de datos faltantes \\
+5 & ¿Hay meta o tolerancia de cuña y de corona? ¿Qué corte usarían para decir ``sale mal''? & Sin respuesta & Cortes del equipo, con variantes más laxas y más estrictas y la medición continua \\
+6 & ¿Qué significa RETENIDO y por qué se retiene la mitad de los rollos? & Sin respuesta & Auditoría: el dictamen repite la calidad de sus defectos \\
+7 & ¿Cómo funcionan las reglas automáticas de los defectos? & Sin respuesta & Auditoría con árboles (Fig.~\ref{fig:auditoria}) \\
+8 & ¿Por qué falta la corona en algunos rollos? & Sin respuesta & Esos rollos salen solo de los análisis que usan la corona \\
+9 & ¿Qué registra ``tensión de enrollado'' desde septiembre? ¿Las consignas de fuerza y tensión se fijan antes del rollo? & No se alcanzó a preguntar & Supuestos S9 y S7 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[tb]
 \centering
 \caption{Supuestos, evidencia en los datos y prueba de sensibilidad.}
 \label{tab:supuestos}
@@ -52,39 +77,208 @@ prueba de sensibilidad (Tabla~\ref{tab:supuestos}).
 \toprule
 & Supuesto & Evidencia & Si es falso & Sensibilidad \\
 \midrule
-S1 & El preset está en kN, como el bending real & Misma escala (percentiles 1--99: preset \PresetPuno{} a \PresetPnoventaynueve; real \RealPuno{} a \RealPnoventaynueve~kN); el real sigue al preset (pendiente \PendRealPreset, $r=\CorrRealPreset$) & $\Y$ mezclaría unidades & R8; el bending real (sin preset) da la misma pendiente \\
-S2 & Preset cero significa ``sin preset'' & \PctPresetCero\,\% de los rollos; con preset cero el bending real sigue activo (mediana \BendRealPresetCero~kN; exactamente cero en \PctRealCeroPresetCero\,\%) & $\Y$ sería otra cosa en esos rollos & R5 \\
-S3 & El preset se fija antes del rollo y no reacciona a él & Único en \PctPresetUnicoTodos\,\% de los grupos programa $\times$ producto $\times$ dimensión (\PctPresetUnicoDos\,\% con dos o más rollos); no responde a la corona (\PendPreset~kN/pp) & El preset sería una respuesta & Se describe; afecta la lectura \\
-S4 & El programa agrupa rollos con el mismo rodillo de trabajo & \PctProgUnRodillo\,\% de los programas usa un solo rodillo; mediana de \MedianaProgRodillo{} programas por rodillo & El programa no reflejaría el rodillo & R9 \\
+S1 & El preset está en kN, como el bending real & Misma escala (percentiles 1--99: preset \PresetPuno{} a \PresetPnoventaynueve; real \RealPuno{} a \RealPnoventaynueve~kN); el real sigue al preset (pendiente \PendRealPreset, correlación de Pearson \CorrRealPreset) & $\Y$ mezclaría unidades & El bending real (sin preset) da la misma asociación con la corona \\
+S2 & Preset cero significa ``sin preset'' & \PctPresetCero\,\% de los rollos; con preset cero el bending real sigue activo (mediana \BendRealPresetCero~kN; exactamente cero en \PctRealCeroPresetCero\,\%) & $\Y$ sería otra cosa en esos rollos & Alternativa sin esos rollos (tabla completa) \\
+S3 & El preset se fija antes del rollo y no reacciona a él & Único en \PctPresetUnicoTodos\,\% de los grupos de tanda, producto y dimensión (\PctPresetUnicoDos\,\% con dos o más rollos); no responde a la corona (\PendPreset~kN/pp) & El preset sería una respuesta & Se describe; afecta la lectura \\
+S4 & La tanda del Skinpass agrupa rollos con el mismo rodillo de trabajo & \PctProgUnRodillo\,\% de las tandas usa un solo rodillo; mediana de \MedianaProgRodillo{} tandas por rodillo & La tanda no reflejaría el rodillo & Rodillo en lugar de tanda \\
 S5 & El bending real responde a un lazo de planeza & El real se aparta del preset (mediana de $\Y$: \YMediana~kN; $|\Y|>50$~kN en \PctYMayorCincuenta\,\%) & El bending sería una decisión manual & Se describe en el diagrama \\
-S6 & La corona está en µm & Mediana \CoronaMedianaUm~µm (p5--p95: \CoronaPcincoUm--\CoronaPnoventaycincoUm) con espesor mediano de \EspesorMediano~mm: corona relativa de \CoronaRelMediana\,\% & Cambia la escala de la pendiente, no su signo & Pendiente también por DE \\
+S6 & La corona está en µm & Mediana \CoronaMedianaUm~µm (p5--p95: \CoronaPcincoUm--\CoronaPnoventaycincoUm) con espesor mediano de \EspesorMediano~mm: corona relativa de \CoronaRelMediana\,\% & Cambia la escala, no el signo ni la descomposición & Criterio por percentil, que no depende de la unidad \\
+S7 & Los rodillos montados y las consignas de fuerza y tensión del Skinpass se conocen antes del rollo & El rodillo ya está montado. Para las consignas no está verificado: una de las consignas de tensión coincide con la tensión medida en la mayoría de los registros & Serían información del mismo proceso & Modelos con y sin ellas (Tabla~\ref{tab:prediccion}) \\
+S8 & Las columnas \texttt{Temp.\ Acabador Sup.\ A/B} no son temperatura a lo ancho & Sin documentación; casi iguales entre sí y muy por debajo de la temperatura de acabado & --- & No se usan \\
+S9 & El registro de ``tensión de enrollado'' anota una comprobación, no un defecto & \NRegTension{} registros, ninguno antes del 19 de septiembre; \NRegTensionAceptado{} con calidad de aceptado; las notas dicen si la marca de enrollado se corre o no & El aumento de octubre a diciembre sería de defectos reales & Defecto físico aparte; contrastes por mitad del año \\
 \bottomrule
 \end{tabular}
+\end{table*}
+
+\section{Población, variables y detalle del método}
+\label{sec:anexo-metodo}
+\paragraph{Unión y población} La Tabla~\ref{tab:poblacion} muestra cuántos rollos quedan en cada paso. No ligan
+\NRegistrosSinLiga{} registros del Skinpass, en su mayoría reprocesos de piezas ya pasadas y rollos laminados a fines de
+2024; se cuentan por motivo en el repositorio. Un rollo puede salir del Skinpass en varias piezas (\NRollosDivididos{}
+rollos, \PctDivididos\,\%): las variables numéricas se agregan por rollo como promedio ponderado por el peso de cada
+pieza, las banderas como ``alguna pieza'', y la tanda, la fecha y el rodillo son los de la primera pieza. Los rollos de
+otras formas finales pasan por el Skinpass en \PctOtrasEnSKP\,\% de los casos, contra \PctCalienteEnSKP\,\% de los de
+forma final caliente y \PctDecapadoEnSKP\,\% de los de decapada. Solo \PctDicEnSKP\,\% de los rollos de diciembre aparece
+en el Skinpass de 2025, y los excluidos por ese corte traen más corona (mediana de \CoronaRelMedianaDic\,\% contra
+\CoronaRelMediana\,\%). Casi todos los rollos sin corona válida fueron retenidos en el MC4 (\PctRetenidoSinCorona\,\%),
+pero su corrección mediana es parecida a la del resto (\YMedianaSinCorona{} contra \YMediana~kN): la exclusión no
+depende de ese resultado. La tanda del MC4 tiene una mediana de \MedianaRollosTandaMC{} rollos que van al Skinpass, y la
+del Skinpass, de \MedianaRollosPrograma; una tanda del Skinpass reúne rollos de \MedianaTandasMCPorTandaSkp{} tandas del
+MC4.
+
+\begin{figure*}[tb]
+\centering
+\includegraphics[width=\textwidth]{figuras/mapa_proceso.pdf}
+\caption{\textbf{Cada rollo del MC4 llega al Skinpass varios días después, y sus dos registros se ligan rollo por
+rollo.} Pregunta que responde: ¿en qué etapa nace cada dato que usamos? Se lee de izquierda a derecha. Bajo cada etapa
+están los datos que usamos (cajas azules: registro del MC4; caja naranja: registro del Skinpass).}
+\label{fig:mapa}
+\end{figure*}
+
+\begin{table*}[tb]
+\centering
+\caption{Soporte. Izquierda: grupos por nivel en la población (\NRollosAnalitica{} rollos). Derecha: porcentaje de
+rollos con cada condición de llegada, etiqueta o resultado; el defecto de inspector se divide en el registro de
+``tensión de enrollado'' y el defecto físico (un rollo puede tener ambos).}
+\label{tab:soporte}
+\footnotesize
+\input{generado/tabla_soporte_niveles.tex}
+\end{table*}
+
+\begin{table}[tb]
+\centering
+\caption{Población de estudio paso a paso. Cada paso conserva los rollos que cumplen su criterio y los anteriores.
+Progr.~SKP: tandas (programas) del Skinpass distintas.}
+\label{tab:poblacion}
+\footnotesize
+\input{generado/tabla_poblacion.tex}
 \end{table}
+
+
+\paragraph{Descomposición} Como los niveles están anidados, el nivel ``tanda'' es la tanda dentro de un mismo producto
+y dimensión: \NGruposTandaLlegada{} grupos en la corona y \NGruposTandaY{} en la corrección. El intervalo se obtiene de
+mitades de tandas sin reemplazo porque el remuestreo con reemplazo duplica tandas y sesga las fracciones; es aproximado
+y mide cuánto se mueve la estimación al cambiar las tandas. Se aplica a las medidas de llegada con la tanda del MC4, y
+a la corrección y a los resultados de calidad con la tanda del Skinpass.
+
+\paragraph{Contrastes} La familia principal cruza cuatro exposiciones (los tres criterios y el compuesto de la
+Entrega~I) con cinco resultados ($\Y$, $|\Y|$, defecto de inspector, defecto de enrollado y retención). La secundaria
+repite el modelo con las mediciones continuas juntas (corona, cuña, y desviación de las temperaturas de enrollado y de
+acabado). El umbral de corona alta se calculó en la población de la Entrega~I. Las seis alternativas de robustez son:
+celda sin el mes; errores agrupados por día; sin rollos divididos; cortes más laxos y más estrictos de cuña y corona;
+solo enero a agosto; solo septiembre a diciembre. La regresión logística usa como covariables el producto (los de 300
+rollos o más; el resto, en una sola categoría), la dimensión, el mes y el tipo de material, con intervalo por
+remuestreo de tandas.
+
+\paragraph{Auditoría} Árboles con hojas de al menos 50 rollos y clases balanceadas. Los nueve casos registrados son el
+dictamen de retenido del MC4, seis defectos automáticos del MC4 que por su nombre parecen reglas de tolerancia
+(espesor, ancho, temperatura de enrollado, temperatura de acabado, peso de más y peso de menos), la retención en el
+Skinpass y el registro de tensión de enrollado. Usar como resultado una etiqueta que es una regla sería un caso de fuga
+de información~\cite{kaufman2012}.
+
+\paragraph{Complemento predictivo} El modelo se entrena por bloques de variables (producto y dimensión; más corona y
+temperaturas del MC4; más rodillos y consignas del Skinpass). La partición temporal entrena con las tandas de enero a
+agosto y evalúa en las siguientes.
+
+\section{Comprobaciones y complemento predictivo}
+\label{sec:anexo-comprobaciones}
+\paragraph{V1, control negativo} Para las inclusiones no detectamos asociación con la corrección ni con el defecto de
+inspector (\CtAbsYIncl~kN \CtAbsYInclIC{} y \CtInspIncl{} puntos \CtInspInclIC), pero sí con la retención: \CtRetIncl{}
+puntos \CtRetInclIC. La única asociación llamativa con la retención, la de la temperatura fuera de tolerancia
+(\CtRetTemp{} puntos \CtRetTempIC, $q$ = \CtRetTempQ), baja a \RetTempAjDictamen{} al ajustar por el dictamen del MC4 y
+a \RetTempAjDefecto{} \RetTempAjDefectoIC{} al ajustar por si el rollo trae un defecto con origen en el MC4; se reduce a
+la mitad, pero su intervalo aún excluye el cero.
+
+\paragraph{V2, robustez} Sin el mes en la celda, los rollos con algún criterio de llegada aparentan
+\RobSinMesInspMala{} puntos más de defecto de inspector \RobSinMesInspMalaIC, y sin ningún ajuste la tasa es de
+\InspCrudoMala\,\% contra \InspCrudoSinMala\,\%. En las seis alternativas, la asociación de la corona alta con la
+magnitud de la corrección conserva su signo con un intervalo que excluye el cero en \NAltAbsYCorona, y la de la
+temperatura con la retención en \NAltRetTemp; ningún contraste con el defecto de inspector lo hace en más de
+\NAltInspMax. En la descomposición de la corrección, por semana (\VCuatroExcesoSemana{} puntos) y por rodillo de trabajo
+(\VCuatroExcesoRodillo) el exceso del grupo baja, pero sigue por encima del producto. \emph{Dentro de la tanda del
+MC4} (\emph{post hoc}): con efectos fijos de celda por tanda del MC4 quedan \NTmRollos{} rollos con comparación y
+\NTmPasan{} contrastes pasan el control de descubrimientos falsos. La corona alta va con una magnitud de corrección
+\TmAbsYCorona~kN mayor \TmAbsYCoronaIC{} y con \TmInspCorona{} puntos de defecto de inspector \TmInspCoronaIC; la cuña,
+con \TmInspCuna{} \TmInspCunaIC, y la temperatura fuera de tolerancia, con \TmInspTemp{} \TmInspTempIC. La lectura es
+la misma que la del ajuste principal, y la asociación de la corona con la corrección se reduce.
+
+\paragraph{V3, forma del modelo} En las \NLogComparaciones{} comparaciones repetidas con regresión logística (defecto
+de inspector y defecto físico, cuatro exposiciones), la lectura coincide con la del modelo lineal en
+\NLogMismaLectura: ningún intervalo excluye el cero. En \NLogCambiaSigno{} cambia el signo de la estimación: los dos
+modelos solo coinciden en que no hay una diferencia distinguible de cero. Con el defecto físico (\emph{post hoc}), el
+modelo lineal da \CtFisCorona{} puntos \CtFisCoronaIC{} con corona alta, \CtFisCuna{} \CtFisCunaIC{} con cuña y
+\CtFisTemp{} \CtFisTempIC{} con temperatura fuera de tolerancia.
+
+\paragraph{V4, consistencia física y confusión no medida} El signo de la asociación entre corona y corrección es el
+esperado (más corona, bending más negativo). Con la medición continua, la magnitud de la corrección es
+\CcAbsYCorona~kN mayor por punto porcentual \CcAbsYCoronaIC; son \NCcPasan{} de los \NCcContrastes{} contrastes
+secundarios los que pasan el control de descubrimientos falsos, y para la cuña no detectamos asociación (\CcYCuna~kN por
+punto, \CcYCunaIC). Un confusor no medido que explicara \CHRV\,\% de la varianza residual de la corona y de la
+corrección bastaría para anular la asociación. Esa cifra y el cambio entre percentiles se calcularon con la
+especificación que solo incluye la corona y la temperatura de enrollado, cuya pendiente es de \PendCorona~kN.
+
+\paragraph{Complemento predictivo} La Tabla~\ref{tab:prediccion} compara el modelo con las referencias. El criterio
+fijado de antemano comparaba el modelo principal (todas las variables, con los hiperparámetros elegidos dentro de cada
+partición; error de \PvPrincipalAgr~kN por tanda y \PvPrincipalTemp~kN por fechas) contra la media de producto por
+dimensión, y el modelo lo cumple: baja el error \PvCriterioAgr~kN por tanda, en las \PvCriterioParticiones{}
+particiones, y \PvCriterioTemp~kN por fechas. Contra la media del producto (\emph{post hoc}), gana
+\PvPrincipalVsProductoAgr~kN por tanda y pierde \PvPrincipalVsProductoTemp~kN por fechas. El único bloque que supera a
+la media del producto en las dos validaciones es el de las consignas de fuerza y tensión del Skinpass
+(\PvConsignasAgr{} y \PvConsignasTemp~kN), que no sabemos si se conocen antes del rollo. Una referencia aún más simple
+las supera a todas: como el error se mide en valor absoluto, restar la \emph{mediana} del producto deja un error de
+\PvMedianaProductoAgr~kN por tanda, y restar una sola mediana global, de \PvMedianaGlobalAgr~kN (\emph{post hoc}). Para
+el experimento, sumar al preset la mediana histórica de su producto y dimensión bajaría $|\Y|$ en \ExpDeltaA~kN
+(desviación estándar de \ExpDeltaADE{} entre particiones) si el bending real no cambia al mover el preset, y en
+\ExpDeltaASigue~kN (\ExpDeltaASigueDE) si lo sigue con la pendiente observada entre rollos (\ExpPendRealPreset): en ese
+caso la corrección solo se desplaza una parte de la mediana, y desplazarla menos resulta mejor fuera de muestra. La
+pendiente es una asociación entre rollos, no un efecto, así que son dos escenarios y no una estimación. Con una
+desviación estándar de $|\Y|$ dentro de tanda, producto y dimensión de \ExpTodoSigmaDentro~kN y
+\ExpTodoRollosSemana{} rollos por semana salen los volúmenes de la sección~\ref{sec:experimento}. Limitado al grupo más
+grande de tipo de material y norma (\ExpFamilia, \ExpFamiliaRollos{} rollos al año), el experimento tomaría unas
+\ExpFamASemRollo{} semanas.
+
+\begin{table}[tb]
+\centering
+\caption{Error absoluto medio fuera de muestra al anticipar la corrección de bending, en kN ($n$ = \NRollosAnalitica{}
+rollos). Por tanda: media de cinco particiones agrupadas por tanda del Skinpass (desviación estándar entre
+particiones). Por fechas: entrenar con enero a agosto y evaluar después. Cada modelo de \emph{gradient boosting} agrega
+variables al anterior.}
+\label{tab:prediccion}
+\footnotesize
+\input{generado/tabla_prediccion.tex}
+\end{table}
+
+\section{Medidas secundarias y auditoría completa}
+\label{sec:anexo-llegada}
+La Tabla~\ref{tab:secundarias} da la descomposición de todas las medidas, incluido el indicador compuesto de ``mala
+condición'' de la Entrega~I, que conservamos aquí para dar continuidad. La Tabla~\ref{tab:auditoria} da las métricas
+completas de los \NAuCasos{} casos de la auditoría.
+
+\begin{table*}[tb]
+\centering
+\caption{Exceso sobre el azar de cada nivel, en puntos porcentuales de la variación, con su IC~95\,\%. Arriba, medidas
+de llegada (tanda del MC4); abajo, lo que ocurre en el Skinpass (tanda del Skinpass). En la desviación de temperatura,
+el valor del producto proviene casi por completo de un solo producto (sección~\ref{sec:res-descomp}).}
+\label{tab:secundarias}
+\footnotesize
+\input{generado/tabla_llegada_secundarias.tex}
+\end{table*}
+
+\begin{table*}[tb]
+\centering
+\caption{Auditoría de etiquetas con árboles de decisión de profundidad uno o dos, fuera de muestra. Prec.: precisión.
+Exh.: exhaustividad. F1: media armónica de las dos. Exact.\ (may.): exactitud y, entre paréntesis, la de decir siempre
+la clase más frecuente. $^{*}$Caso agregado \emph{post hoc}.}
+\label{tab:auditoria}
+\footnotesize
+\input{generado/tabla_auditoria.tex}
+\end{table*}
 
 \section{Tabla completa de contrastes examinados}
 \label{sec:anexo-contrastes}
 Examinamos \NContrastes{} contrastes. Cada uno, con su estimación, intervalo, unidades, valor $p$, valor $q$ de
 Benjamini--Hochberg cuando corresponde, rollos y grupos, está en \texttt{outputs/tablas/contrastes\_completos.csv}. La
-Tabla~\ref{tab:contrastes} los resume por familia; en el cuerpo del artículo solo aparecen los que contestan la pregunta.
+Tabla~\ref{tab:contrastes} los resume por familia. Incluye los análisis de la versión anterior de la pregunta (la
+pendiente de la corona por producto y sus alternativas de depuración), que ya no aparecen en el cuerpo.
 
-\begin{table}[!h]
+\begin{table*}[tb]
 \centering
-\caption{Resumen de los contrastes por familia. Mín.\ y Máx.: rango de las estimaciones en la familia. IC excluye 0:
-cuántos intervalos de 95\,\% excluyen el cero. $q_{\min}$: menor valor $q$ de Benjamini--Hochberg.}
+\caption{Resumen de los contrastes por familia. El prefijo es la sección del plan; ``programa'' es la tanda. Mín.\ y
+Máx.: rango de las estimaciones. IC excluye 0: cuántos intervalos de 95\,\% excluyen el cero. $q_{\min}$: menor valor $q$ de
+Benjamini--Hochberg.}
 \label{tab:contrastes}
 \footnotesize
 \input{generado/tabla_contrastes_resumen.tex}
-\end{table}
+\end{table*}
 
 \section{Plan de análisis}
 \label{sec:anexo-plan}
-El plan (\texttt{docs/plan\_de\_analisis.md}) fijó, antes de la estimación principal, la pregunta y la afirmación más fuerte
-que esperábamos sostener, la unión y la población con sus exclusiones, el resultado y los indicadores secundarios, el
-conjunto de ajuste derivado del diagrama, el diagnóstico de soporte, los análisis, los cuatro anclajes de validación
-con sus criterios de refutación, las nueve alternativas de robustez y los seis supuestos. Su bitácora registra, con fecha
-y motivo, los cambios posteriores. Los principales: el intervalo del exceso sobre el azar se calcula con mitades de
-programas en lugar de bootstrap con reemplazo (el bootstrap se conserva en el repositorio); se definió de antemano qué
-cuenta como mejora clara del modelo predictivo; el signo físico esperado se presenta como argumento mecánico del equipo,
-porque la referencia prevista no lo confirma; y la propuesta de experimento, escrita después de ver los resultados,
-agrega el factor de recentrado por producto y cambia la unidad de asignación del programa al rollo dentro de programa.
+El plan (\texttt{docs/plan\_de\_analisis.md}) fija, antes de cada estimación, la pregunta, la unión y la población con
+sus exclusiones, los resultados, el conjunto de ajuste derivado del diagrama, el diagnóstico de soporte, los análisis,
+los anclajes de validación con sus criterios de refutación y los supuestos. Su bitácora registra, con fecha y motivo,
+cada cambio. Los principales: la pregunta se replanteó para integrar los datos del Skinpass y la auditoría de etiquetas,
+como pidió la retroalimentación de la Entrega~I; el intervalo del exceso sobre el azar se calcula con mitades de tandas
+en lugar de remuestreo con reemplazo; la regla de lectura de los contrastes y el criterio de la auditoría se escribieron
+antes de la corrida formal; dos casos de la auditoría, el defecto físico y la comparación del modelo contra la media del
+producto se agregaron después de ver resultados y se marcan como \emph{post hoc}; y el indicador compuesto de ``mala
+condición'' pasó del cuerpo al anexo.
