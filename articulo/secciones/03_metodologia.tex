@@ -51,7 +51,8 @@ calidad.
 en el Skinpass; \PctDefInspector\,\%) y la \emph{retención} en el Skinpass (\PctRetenido\,\%). Tras ver que la mayoría
 de los defectos de inspector son registros de ``tensión de enrollado'' que empiezan en septiembre, definimos \emph{post
 hoc} el \emph{defecto físico}, que los excluye (\PctFisico\,\%). El preset, las demás mediciones del Skinpass y las
-etiquetas derivadas de una regla no se usan como explicativas (Tabla~\ref{tab:variables}).
+etiquetas derivadas de una regla no se usan como explicativas (Tabla~\ref{tab:variables}; diccionario en el
+\ref{sec:anexo-diccionario}).
 
 \begin{table*}[t]
 \centering
@@ -74,7 +75,7 @@ Defecto de inspector, retención & Resultados de calidad & --- & Etiquetas del S
 Preset de bending & Componente de $\Y$ & No & Usarlo como explicativa lo acopla con $\Y$ \\
 Fuerza, tensiones, elongación & Respuestas simultáneas & No & Se generan en el mismo proceso que $\Y$ \\
 Defectos automáticos y dictamen del MC4 & Etiquetas derivadas & No & Se auditan; no explican \\
-Inclusiones del acero & Control negativo & No & Nacen aguas arriba; no deberían notarse en el Skinpass \\
+Inclusiones del acero & Control negativo & No & Nacen aguas arriba; en la retención miden arrastre, no un control \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -146,10 +147,11 @@ en kN. Si el \emph{boosting} no supera a una media, un modelo más complejo no s
 \label{sec:validacion}
 Usamos cuatro anclajes, cada uno con lo que habría refutado la conclusión (detalle en el
 \ref{sec:anexo-comprobaciones}). \textbf{V1, control negativo}~\cite{lipsitch2010}: las inclusiones del acero nacen
-antes del MC4; un resultado que ``responde'' a ellas refleja algo distinto del proceso del Skinpass. \textbf{V2,
-robustez}~\cite{steegen2016}: seis alternativas para los contrastes, más la comparación dentro de la tanda del MC4, y,
-para la descomposición, otro orden de los
-niveles, el día en lugar de la tanda y \NVariantes{} alternativas de depuración; la habría refutado que el producto
+antes del MC4 y no deberían asociarse con la corrección ni con el defecto de inspector, que solo cuenta defectos con
+origen en el Skinpass. Para la retención no son un control: el diagrama anticipa que lo que el rollo ya trae se
+arrastre hasta ella. \textbf{V2,
+robustez}~\cite{steegen2016}: seis alternativas para los contrastes, más la comparación dentro de la tanda del MC4 y
+los errores agrupados por las dos tandas a la vez, y, para la descomposición, otro orden de los niveles, el día en lugar de la tanda y \NVariantes{} alternativas de depuración; la habría refutado que el producto
 superara a la tanda. \textbf{V3, forma del modelo}: los contrastes de defectos repetidos con regresión logística,
 reportando la diferencia de probabilidad en puntos porcentuales. \textbf{V4, consistencia física}: más corona debería
 pedir un bending más negativo; el argumento mecánico es nuestro. Para la confusión no medida usamos el valor de

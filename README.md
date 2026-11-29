@@ -63,7 +63,7 @@ caché en `outputs/cache/`, ignorado por git. Las siguientes son más rápidas, 
 6 minutos. El notebook 14, agregado después de esa medición, tarda menos de un minuto.
 
 **Resultados esperados:**
-- `→ 619 macros en articulo/generado/cifras.tex`, al final, sin errores.
+- `→ 631 macros en articulo/generado/cifras.tex`, al final, sin errores.
 - Las tablas de `outputs/tablas/` sin cambios contra git, salvo diferencias en el decimal 14 o 15.
 - Los PDF de las figuras pueden cambiar de bytes (fecha interna) sin cambiar el contenido.
 - `outputs/tablas/prediccion_v2_veredicto.json` con `"exito": true` y `"mejora_MAE_agrupada_kN": 4.18`.
@@ -96,13 +96,23 @@ cifras del artículo.
 | Fig. 4, auditoría de etiquetas | `figuras/fig_n3_auditoria.pdf` | notebook 13 |
 | Fig. 5, registros por mes | `figuras/fig_n4_registro_mensual.pdf` | notebook 12 |
 | Apéndice C: mapa del proceso, soporte y población | `figuras/mapa_proceso.pdf`, `generado/tabla_soporte_niveles.tex`, `generado/tabla_poblacion.tex` | notebooks 07, 08, 12 y 13 |
-| Apéndice D: comprobaciones y modelo predictivo | `generado/tabla_prediccion.tex` | notebooks 10, 11 y 12 |
+| Apéndice D: comprobaciones y modelo predictivo | `generado/tabla_prediccion.tex` | notebooks 09, 10, 11 y 12 |
 | Apéndices E y F: medidas secundarias, auditoría completa y contrastes | `generado/tabla_llegada_secundarias.tex`, `tabla_auditoria.tex`, `tabla_contrastes_resumen.tex` | notebooks 08–13 |
 
 Las tablas del diccionario, de preguntas y de supuestos (apéndices A y B) están escritas en el texto. La tabla completa
 de contrastes examinados es `outputs/tablas/contrastes_completos.csv`. Las figuras `fig_r1` a `fig_r5` son de la versión
 anterior de la pregunta; se siguen generando, pero el artículo ya no las usa. `articulo/secciones/` es la versión
 compacta del artículo (seis figuras y tablas en el cuerpo; los apéndices van antes de las referencias).
+
+Comprobaciones agregadas en la última revisión (bitácora v2.6, todas *post hoc*) y la tabla que deja cada una:
+
+| Comprobación | Tabla en `outputs/tablas/` | Notebook |
+|---|---|---|
+| Valor de robustez con el t de mínimos cuadrados | `sensibilidad_cinelli_hazlett.csv` | 09 |
+| Baja de \|Y\| al sumar una fracción de la mediana al preset | `experimento_curva_recentrado.csv` | 10 |
+| Errores agrupados por las dos tandas a la vez | `integrada_dos_agrupaciones.csv` | 12 |
+| Calibración de la regla de paro por simulación | `experimento_regla_paro.csv` | 12 |
+| Defectos de inspector por periodo | `integrada_periodo.json` | 12 |
 
 ### Errores comunes
 
@@ -202,3 +212,12 @@ La carpeta `articulo/` es autocontenida: después de `python -m src.reproducir`,
 Overleaf (compilador pdfLaTeX). Si se edita el texto en Overleaf, las cifras siguen saliendo de
 `generado/cifras.tex`; para actualizarlas basta con volver a correr el comando y subir esa carpeta.
 `articulo/main.pdf` es el PDF compilado: hay que volver a compilarlo y reemplazarlo cada vez que cambie el texto.
+
+Para compilar sin Overleaf basta una distribución con pdfLaTeX y la clase `elsarticle` (por ejemplo TinyTeX), desde
+`articulo/`: `pdflatex main`, `bibtex main`, `pdflatex main`, `pdflatex main`. La primera hoja del PDF son los
+aspectos destacados (*highlights*), sin número de página, como pide la revista; el artículo empieza en la siguiente.
+
+## Versión del artículo
+
+La versión del código que corresponde al artículo entregado tiene la etiqueta `entrega-final`:
+`git checkout entrega-final`.

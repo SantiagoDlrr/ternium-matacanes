@@ -48,11 +48,11 @@ registrado parece no corresponder a la temperatura a la que se enrolla (\ref{sec
 \centering
 \includegraphics[width=\textwidth]{figuras/fig_n2_contrastes.pdf}
 \caption{\textbf{Dentro del mismo producto, dimensión y mes, los rollos que llegan con corona alta, cuña o temperatura
-fuera de tolerancia no se distinguen con claridad de los demás en el Skinpass; la retención responde incluso al control
-negativo.} Pregunta que responde: ¿la condición de llegada se nota en lo que el Skinpass corrige o registra? Cada punto
+fuera de tolerancia no se distinguen con claridad de los demás en el Skinpass; la retención arrastra lo que el rollo
+ya traía.} Pregunta que responde: ¿la condición de llegada se nota en lo que el Skinpass corrige o registra? Cada punto
 es la diferencia entre rollos con y sin el criterio (ec.~\ref{eq:fe}), con su IC~95\,\% agrupado por tanda del Skinpass
 ($n$ = \NCtRollos{} rollos, \NCtTandas{} tandas; \NCtRollosForma{} para corona y cuña). En gris, las inclusiones del
-acero, que no deberían asociarse con ningún resultado del Skinpass.}
+acero: control negativo para la corrección y el defecto de inspector; en la retención miden el arrastre.}
 \label{fig:contrastes}
 \end{figure*}
 
@@ -66,15 +66,17 @@ medición continua cada punto porcentual de corona va con una corrección \CcYCo
 ($q$ = \CcYCoronaQ).
 
 Las comprobaciones (\ref{sec:anexo-comprobaciones}) dan cuatro resultados. \emph{V1}: las inclusiones no se asocian de
-forma detectable con la corrección ni con el defecto de inspector, pero sí con la retención (\CtRetIncl{} puntos
-\CtRetInclIC); por eso no usamos la retención como resultado del Skinpass. \emph{V2}: sin el mes en la comparación, los
+forma detectable con la corrección ni con el defecto de inspector. Con la retención sí (\CtRetIncl{} puntos
+\CtRetInclIC), como anticipa el diagrama: es arrastre de lo que el rollo ya traía, y por eso no usamos la retención
+como resultado del proceso del Skinpass. \emph{V2}: sin el mes en la comparación, los
 rollos con algún criterio de llegada aparentan \RobSinMesInspMala{} puntos más de defecto de inspector
 \RobSinMesInspMalaIC, porque los criterios de llegada y los registros de enrollado suben juntos al final del año; ningún
 contraste con el defecto de inspector conserva su signo, con un intervalo que excluya el cero, en más de \NAltInspMax{}
 de las seis alternativas.
 Al comparar además dentro de la misma tanda del MC4 (\emph{post hoc}; \NTmRollos{} rollos), tampoco pasa ningún
 contraste, y la asociación de la corona con la corrección baja a \TmYCoronaContAbs~kN más negativa por punto
-\TmYCoronaContIC. \emph{V3}: la regresión logística llega a la misma lectura en las \NLogComparaciones{} comparaciones. \emph{V4}: el
+\TmYCoronaContIC. Con los errores agrupados a la vez por las dos tandas (\emph{post hoc}), cambia la lectura de
+\NDvCambian{} de \NDvContrastes{} contrastes. \emph{V3}: la regresión logística llega a la misma lectura en las \NLogComparaciones{} comparaciones. \emph{V4}: el
 signo de la asociación de la corona es el esperado, pero pasar del percentil 10 al 90 de la corona cambia la corrección
 en \VDosCambio~kN, frente a una desviación estándar de \YDE~kN, y un confusor no medido con 1/\CHUnoEntre{} de la fuerza
 del producto bastaría para anularla.
@@ -136,4 +138,7 @@ la comparación contra la media del producto, que resultó mejor referencia, es 
 experimento calculamos cuánto bajaría la magnitud de la corrección, que hoy promedia \ExpAbsY~kN, si al preset se le
 sumara la mediana histórica de $\Y$ de su producto y dimensión: \ExpDeltaA~kN si el bending real no cambia al mover el
 preset, y \ExpDeltaASigue~kN si lo sigue con la pendiente observada entre rollos (\ExpPendRealPreset; \emph{post hoc}).
-Son cálculos sobre la historia, no efectos estimados, y esa baja es en parte aritmética: $\Y$ contiene al preset.
+La segunda cifra es mayor porque sumar la mediana completa se pasa: fuera de muestra, la baja es máxima
+(\ExpBajaOptima~kN) al sumar \ExpFraccionOptima{} de la mediana, y si el real sigue al preset la corrección solo se
+desplaza una parte de ella. Son cálculos sobre la historia, no efectos estimados, y esa baja es en parte aritmética:
+$\Y$ contiene al preset.

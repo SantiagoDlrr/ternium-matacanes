@@ -18,11 +18,16 @@
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{microtype}
 \usepackage{etoolbox}
-% elsarticle imprime "Abstract" y "Keywords" en inglés; se cambian al español (si la clase ya usa \abstractname,
-% el parche no encuentra el texto y no hace nada)
+% elsarticle imprime en inglés los encabezados de la portada; se pasan al español con los comandos de la clase
+\abstracttitle{Resumen}
+\keywordtitle{Palabras clave}
 \makeatletter
-\patchcmd{\abstract}{Abstract}{Resumen}{}{}
-\patchcmd{\keyword}{Keywords:}{Palabras clave:}{}{}
+\def\@elsarticlehighlightstitle{Aspectos destacados}
+% la lista de aspectos destacados a todo el ancho de la hoja y sin estirarse a lo alto
+\AtBeginEnvironment{highlights}{\linewidth=\textwidth\columnwidth=\textwidth}
+\AtEndEnvironment{highlights}{\par\vfill}
+\patchcmd{\printFirstPageNotes}{Email address:}{Correo electrónico:}{}{}
+\patchcmd{\printFirstPageNotes}{Email addresses:}{Correos electrónicos:}{}{}
 \makeatother
 
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}  % signo menos tipográfico de las cifras generadas
@@ -48,14 +53,21 @@
 
 \begin{frontmatter}
 
-\title{La condición con que el rollo llega al Skinpass y lo que este corrige varían más entre tandas que entre
-productos, y varias etiquetas de calidad son reglas: un año de rollos ligados entre la laminación en caliente y la
-de temple\tnoteref{t1}}
+\title{La condición de llegada al Skinpass y su corrección de bending varían más entre tandas que entre productos, y
+varias etiquetas de calidad son reglas\tnoteref{t1}}
 \tnotetext[t1]{Manuscrito preparado con el formato de \emph{Journal of Manufacturing Systems}.}
 
-%% La Entrega I se firmó como "Grupo Matacanes". Si el profesor pide nombres, agregar un \author por integrante.
-\author{Equipo Matacanes}
-\affiliation{organization={Tecnológico de Monterrey, Escuela de Ingeniería y Ciencias},
+%% Equipo Matacanes. El autor de correspondencia es el primero de la lista.
+\author[tec]{Emiliano Luna George\corref{cor1}}
+\ead{A01710584@tec.mx}
+\author[tec]{Sofia Schneider Jimenez}
+\ead{A01173896@tec.mx}
+\author[tec]{Santiago de la Riva Juarez}
+\ead{A01749140@tec.mx}
+\author[tec]{Fatima Estrella Alonso Luna}
+\ead{A00837188@tec.mx}
+\cortext[cor1]{Autor de correspondencia.}
+\affiliation[tec]{organization={Tecnológico de Monterrey, Escuela de Ingeniería y Ciencias},
              city={Monterrey}, state={Nuevo León}, country={México}}
 
 \input{secciones/00_resumen}
@@ -71,16 +83,22 @@ de temple\tnoteref{t1}}
 
 \section*{Disponibilidad de datos y código}
 Los datos pertenecen a Ternium y están bajo acuerdo de confidencialidad. El código, el plan de análisis con su
-bitácora, las tablas agregadas y la tabla completa de \NContrastes{} contrastes examinados están en el repositorio
-del equipo; un solo comando (\texttt{python -m src.reproducir}) regenera todas las figuras, tablas y cifras de este
-artículo a partir de los 36 archivos originales.
+bitácora, las tablas agregadas y la tabla completa de \NContrastes{} contrastes examinados están en
+\url{https://github.com/SantiagoDlrr/ternium-matacanes} (versión de este artículo: etiqueta \texttt{entrega-final});
+un solo comando (\texttt{python -m src.reproducir}) regenera todas las figuras, tablas y cifras a partir de los 36
+archivos originales.
 
 %% Apéndices antes de las referencias (como en Elsevier) y en dos columnas, para no forzar saltos de página.
 \appendix
+% Tablas y figuras de los apéndices: numeración que reinicia en cada apéndice (A.1, A.2, B.1, ...)
+\counterwithin*{table}{section}
+\counterwithin*{figure}{section}
 \setcounter{table}{0}
 \setcounter{figure}{0}
 \input{secciones/07_anexos}
 
+% referencias más compactas: menos espacio entre una y otra
+\setlength{\bibsep}{1.5pt plus 1pt}
 \bibliographystyle{elsarticle-num}
 \bibliography{referencias}
 

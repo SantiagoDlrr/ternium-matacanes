@@ -20,23 +20,35 @@ dentro del rango ya operado, que no detiene la producción.
 \item \emph{Unidad y bloqueo.} El rollo, alternado dentro de cada tanda del Skinpass en bloques permutados de cuatro y
       estratificado por producto y dimensión~\cite{box2005,montgomery2017}. Bloquear por tanda quita de la comparación
       la fuente de variación más grande (H1), y es viable porque el preset ya cambia entre rollos de una tanda.
-\item \emph{Resultado y criterio, fijados antes.} Resultado primario: lo que tarda el bending en estabilizarse al
-      inicio del rollo, medido con la señal de bending a lo largo del rollo. No usamos $|\Y|$ como resultado primario
-      porque baja por construcción cuando el preset se acerca al valor final; queda como comprobación de que el cambio
-      se aplicó. Se adopta el recentrado si el intervalo de 95\,\% de la reducción de ese tramo excluye el cero y
-      ningún indicador secundario (defecto físico, resultado de la comprobación de enrollado, elongación y, si se
-      instala, planeza de salida) empeora más que un margen de no inferioridad acordado con Ternium~\cite{wellek2010}.
-\item \emph{Volumen.} Para la comprobación con $|\Y|$, detectar la baja calculada con 80\,\% de potencia y
-      $\alpha = 0.05$ requiere entre \ExpTodoARollosSigue{} y \ExpTodoARollos{} rollos (\ExpTodoASemRolloSigue{} a
-      \ExpTodoASemRollo{} semanas), según el bending real siga al preset o no cambie al moverlo. Asignar por tanda
-      requeriría \ExpTodoAProg{} tandas, unas \ExpTodoASemProg{} semanas: el bloqueo es lo que vuelve viable la prueba.
-      Para el resultado primario no hay datos por rollo de 2025; su volumen se fija con las dos primeras semanas de
-      señal, y las \ExpTodoASemRollo{} semanas son la duración mínima.
+\item \emph{Resultado y criterio, fijados antes.} Resultado primario: la longitud del \emph{tramo inicial}, los metros
+      de lámina que pasan hasta que el bending queda estable, medida con la señal de bending a lo largo del rollo.
+      Regla operativa: el valor de régimen es la mediana del bending en la segunda mitad del rollo, y el bending está
+      estable desde el primer punto a partir del cual permanece a menos de 10~kN de ese valor durante 20~m seguidos.
+      La banda y la duración son convenciones del equipo, sin respaldo en los datos de 2025; se confirman con Ternium
+      antes del primer rollo y, si el ruido de la señal en régimen supera la banda, esta se amplía a dos desviaciones
+      estándar de ese ruido, sin comparar los brazos. No usamos $|\Y|$ como resultado primario porque baja por
+      construcción cuando el preset se acerca al valor final; queda como comprobación de que el cambio se aplicó. La
+      reducción mínima que vale la pena es de 10~m por rollo, la que Charlier et al.~\cite{charlier2002} reportan al
+      mejorar su preset. Se adopta el recentrado si la reducción estimada es de al menos 10~m, su intervalo de 95\,\%
+      excluye el cero y ningún indicador secundario (defecto físico, resultado de la comprobación de enrollado,
+      elongación y, si se instala, planeza de salida) empeora más que un margen de no inferioridad acordado con
+      Ternium~\cite{wellek2010}.
+\item \emph{Volumen.} Rollos por brazo: $n = 2\,(z_{0.975}+z_{0.80})^2 s^2/\delta^2 \approx 15.7\,s^2/\delta^2$, con
+      $\delta = 10$~m y $s$ la desviación estándar del tramo inicial dentro de tanda, producto y dimensión. De 2025 no
+      hay señal a lo largo del rollo, así que $s$ se estima con las dos primeras semanas del experimento, juntando los
+      dos brazos y sin compararlos, y con ella se fija el volumen final. Como referencia, la misma fórmula aplicada a
+      la comprobación con $|\Y|$ da entre \ExpTodoARollosSigue{} y \ExpTodoARollos{} rollos (\ExpTodoASemRolloSigue{} a
+      \ExpTodoASemRollo{} semanas), según el bending real siga al preset o no cambie al moverlo; esa es la duración
+      mínima. Asignar por tanda requeriría \ExpTodoAProg{} tandas, unas \ExpTodoASemProg{} semanas: el bloqueo es lo
+      que vuelve viable la prueba.
 \item \emph{Riesgos y reglas de paro.} Revisión semanal por el ingeniero de proceso del Skinpass, que decide. Se
       detiene el brazo recentrado si su tasa de defecto físico supera a la del otro en más de un punto porcentual dos
-      semanas seguidas, o si aparece un defecto de forma en rollos consecutivos. El riesgo principal es que un preset
-      más cercano no mejore la planeza~\cite{charlier2002}; que el tramo inicial pueda medirse con la señal
-      registrada es un supuesto.
+      semanas seguidas, o si aparece un defecto de forma en rollos consecutivos. Calibramos la primera regla por
+      simulación (\emph{post hoc}), con la tasa histórica de defecto físico (\PctFisico\,\%) y \ExpParoRollosBrazo{}
+      rollos por brazo cada semana: en \ExpParoSemanas{} semanas se activa sin que haya diferencia real en
+      \ExpParoFalsaAlarma\,\% de los experimentos, en \ExpParoDetectaDoble\,\% si la tasa del brazo recentrado se
+      duplica y casi siempre si se triplica. El riesgo principal es que un preset más cercano no mejore la
+      planeza~\cite{charlier2002}; que el tramo inicial pueda medirse con la señal registrada es un supuesto.
 \end{itemize}
 
 \paragraph{Revisión a ciegas de las etiquetas} No toca la operación. Dos inspectores revisan, de forma independiente y
@@ -57,7 +69,6 @@ producto sean pocos o reactivos, los registros históricos, aun completos, medir
 que llegan necesitando, pero la diferencia de \emph{respuesta}, que es lo que justificaría una receta por producto,
 exigirá un experimento diseñado en el Skinpass.
 
-En suma, es verdad que la condición de llegada y la corrección del Skinpass varían más entre tandas que entre
-productos, y que varias etiquetas de calidad no miden un defecto del rollo. Sigue sin saberse si reducir la corrección
-mejora la planeza y si algún producto responde distinto a la receta. Lo resolverían un experimento rollo a rollo
-dentro de cada tanda, con la planeza de salida medida, y una revisión a ciegas de las etiquetas.
+Sigue sin saberse si reducir la corrección mejora la planeza y si algún producto responde distinto a la receta. Lo
+resolverían el experimento rollo a rollo dentro de cada tanda, con la planeza de salida medida, y la revisión a ciegas
+de las etiquetas.

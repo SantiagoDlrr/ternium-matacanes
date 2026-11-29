@@ -1,21 +1,26 @@
+%% Aspectos destacados (highlights de Elsevier): van en una hoja previa sin numerar; máximo 85 caracteres cada uno.
+\begin{highlights}
+\item Un año de rollos ligados entre el molino caliente y el Skinpass (\NRollosAnalitica{} rollos).
+\item Corona de llegada y corrección de bending varían más por tanda que por producto.
+\item La condición de llegada no anticipa de forma detectable lo que registra el Skinpass.
+\item Cuatro etiquetas de calidad se reconstruyen con una regla sobre otra columna.
+\item Se propone un experimento rollo a rollo sobre el preset, bloqueado por tanda.
+\end{highlights}
+
 \begin{abstract}
 La laminación de temple (Skinpass) corrige la forma de la lámina laminada en caliente, y Ternium busca decidir si
-conviene diferenciar por producto su receta. Los registros históricos no permiten comparar recetas, pero sí medir de
+conviene diferenciar su receta por producto. Los registros históricos no permiten comparar recetas, pero sí medir de
 qué depende lo que el Skinpass recibe y corrige, y qué miden sus etiquetas de calidad. Ligamos, rollo por rollo, un año
 de registros del Molino Caliente~4 (MC4) y del Skinpass de Pesquería: \NRollosAnalitica{} rollos en \NTandasMC{} tandas
-(programas de laminación) del MC4 y \NProgramas{} del Skinpass. En una descomposición contrastada con permutaciones, el
-producto explica \LlCoronaProducto{} puntos de la variación de la corona de llegada por encima del azar (IC~95\,\%
-\LlCoronaProductoIC), la dimensión \LlCoronaDimension{} y la tanda del MC4 \LlCoronaTanda; en la corrección de bending
-(real menos preset), el producto explica \ExcesoProducto{} \ExcesoProductoIC{} y la tanda del Skinpass \ExcesoPrograma{}
-\ExcesoProgramaIC. Dentro de producto, dimensión y mes, ninguno de \NCtPrincipales{} contrastes entre la condición de
-llegada y los resultados del Skinpass supera el control de descubrimientos falsos; la corona se asocia con una
-corrección \CcYCoronaAbs~kN más negativa por punto porcentual \CcYCoronaIC, pequeña frente a su dispersión. Árboles de
-decisión de una o dos preguntas muestran que los defectos de peso son reglas de tolerancia y, en un análisis posterior,
-que el dictamen y la retención repiten otra columna. El registro de defecto más frecuente del Skinpass no existe antes
-del 19 de septiembre; sin él, \PctFisico\,\% de los rollos tiene un defecto anotado por un inspector. Con lo que se sabe
-al salir del MC4, un modelo de \emph{gradient boosting} no anticipa la corrección mejor que la media del producto.
-Proponemos una operación evolutiva rollo a rollo dentro de cada tanda (al menos \ExpTodoASemRollo{} semanas), una
-revisión a ciegas de las etiquetas y registrar la planeza de salida.
+(programas) del MC4 y \NProgramas{} del Skinpass. El producto explica \LlCoronaProducto{} puntos de la variación de la corona de llegada por encima del azar (IC~95\,\%
+\LlCoronaProductoIC) y la tanda del MC4 \LlCoronaTanda; en la corrección de bending (real menos preset), el producto
+explica \ExcesoProducto{} \ExcesoProductoIC{} y la tanda del Skinpass \ExcesoPrograma{} \ExcesoProgramaIC. Dentro de
+producto, dimensión y mes, ninguno de \NCtPrincipales{} contrastes entre la condición de llegada y los resultados del
+Skinpass supera el control de descubrimientos falsos. Árboles de decisión de una o dos preguntas muestran que los
+defectos de peso son reglas de tolerancia y, \emph{post hoc}, que el dictamen y la retención repiten otra columna. El registro de defecto más frecuente del Skinpass no existe antes del 19 de septiembre; sin él, solo \PctFisico\,\%
+de los rollos tiene un defecto de inspector. Con los datos del MC4, un modelo de \emph{gradient boosting} no anticipa
+la corrección mejor que la media del producto. Proponemos un experimento rollo a rollo dentro
+de cada tanda, una revisión a ciegas de las etiquetas y registrar la planeza de salida.
 \end{abstract}
 
 \begin{keyword}

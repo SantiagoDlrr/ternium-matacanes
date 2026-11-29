@@ -41,10 +41,9 @@ Peso & MC4 / SKP & Peso del rollo y de cada pieza; pondera la agregación & kg &
 
 \section{Preguntas al Socio Formador y supuestos}
 \label{sec:anexo-supuestos}
-La Tabla~\ref{tab:preguntas} lista lo que preguntamos o presentamos al Socio Formador y su estado. Las dos primeras
-filas recibieron respuesta en la sesión de avances de la Entrega~I; las demás ya no pueden consultarse, y cada una se
-trató como se indica. Los supuestos, con su evidencia y su prueba de sensibilidad, están en la
-Tabla~\ref{tab:supuestos}.
+La Tabla~\ref{tab:preguntas} lista lo que preguntamos o presentamos al Socio Formador y su estado. Solo las dos
+primeras filas recibieron respuesta, en la sesión de avances de la Entrega~I; las demás ya no pueden consultarse. Los
+supuestos están en la Tabla~\ref{tab:supuestos}.
 
 \begin{table*}[tb]
 \centering
@@ -94,7 +93,7 @@ S9 & El registro de ``tensión de enrollado'' anota una comprobación, no un def
 \label{sec:anexo-metodo}
 \paragraph{Unión y población} La Tabla~\ref{tab:poblacion} muestra cuántos rollos quedan en cada paso. No ligan
 \NRegistrosSinLiga{} registros del Skinpass, en su mayoría reprocesos de piezas ya pasadas y rollos laminados a fines de
-2024; se cuentan por motivo en el repositorio. Un rollo puede salir del Skinpass en varias piezas (\NRollosDivididos{}
+2024. Un rollo puede salir del Skinpass en varias piezas (\NRollosDivididos{}
 rollos, \PctDivididos\,\%): las variables numéricas se agregan por rollo como promedio ponderado por el peso de cada
 pieza, las banderas como ``alguna pieza'', y la tanda, la fecha y el rodillo son los de la primera pieza. Los rollos de
 otras formas finales pasan por el Skinpass en \PctOtrasEnSKP\,\% de los casos, contra \PctCalienteEnSKP\,\% de los de
@@ -102,9 +101,7 @@ forma final caliente y \PctDecapadoEnSKP\,\% de los de decapada. Solo \PctDicEnS
 en el Skinpass de 2025, y los excluidos por ese corte traen más corona (mediana de \CoronaRelMedianaDic\,\% contra
 \CoronaRelMediana\,\%). Casi todos los rollos sin corona válida fueron retenidos en el MC4 (\PctRetenidoSinCorona\,\%),
 pero su corrección mediana es parecida a la del resto (\YMedianaSinCorona{} contra \YMediana~kN): la exclusión no
-depende de ese resultado. La tanda del MC4 tiene una mediana de \MedianaRollosTandaMC{} rollos que van al Skinpass, y la
-del Skinpass, de \MedianaRollosPrograma; una tanda del Skinpass reúne rollos de \MedianaTandasMCPorTandaSkp{} tandas del
-MC4.
+depende de ese resultado. Una tanda del Skinpass reúne rollos de \MedianaTandasMCPorTandaSkp{} tandas del MC4.
 
 \begin{figure*}[tb]
 \centering
@@ -114,6 +111,15 @@ rollo.} Pregunta que responde: ¿en qué etapa nace cada dato que usamos? Se lee
 están los datos que usamos (cajas azules: registro del MC4; caja naranja: registro del Skinpass).}
 \label{fig:mapa}
 \end{figure*}
+
+\begin{table}[tb]
+\centering
+\caption{Población de estudio paso a paso. Cada paso conserva los rollos que cumplen su criterio y los anteriores.
+Progr.~SKP: tandas (programas) del Skinpass distintas.}
+\label{tab:poblacion}
+\footnotesize
+\input{generado/tabla_poblacion.tex}
+\end{table}
 
 \begin{table*}[tb]
 \centering
@@ -125,21 +131,11 @@ rollos con cada condición de llegada, etiqueta o resultado; el defecto de inspe
 \input{generado/tabla_soporte_niveles.tex}
 \end{table*}
 
-\begin{table}[tb]
-\centering
-\caption{Población de estudio paso a paso. Cada paso conserva los rollos que cumplen su criterio y los anteriores.
-Progr.~SKP: tandas (programas) del Skinpass distintas.}
-\label{tab:poblacion}
-\footnotesize
-\input{generado/tabla_poblacion.tex}
-\end{table}
-
 
 \paragraph{Descomposición} Como los niveles están anidados, el nivel ``tanda'' es la tanda dentro de un mismo producto
 y dimensión: \NGruposTandaLlegada{} grupos en la corona y \NGruposTandaY{} en la corrección. El intervalo se obtiene de
 mitades de tandas sin reemplazo porque el remuestreo con reemplazo duplica tandas y sesga las fracciones; es aproximado
-y mide cuánto se mueve la estimación al cambiar las tandas. Se aplica a las medidas de llegada con la tanda del MC4, y
-a la corrección y a los resultados de calidad con la tanda del Skinpass.
+y mide cuánto se mueve la estimación al cambiar las tandas.
 
 \paragraph{Contrastes} La familia principal cruza cuatro exposiciones (los tres criterios y el compuesto de la
 Entrega~I) con cinco resultados ($\Y$, $|\Y|$, defecto de inspector, defecto de enrollado y retención). La secundaria
@@ -153,19 +149,16 @@ remuestreo de tandas.
 \paragraph{Auditoría} Árboles con hojas de al menos 50 rollos y clases balanceadas. Los nueve casos registrados son el
 dictamen de retenido del MC4, seis defectos automáticos del MC4 que por su nombre parecen reglas de tolerancia
 (espesor, ancho, temperatura de enrollado, temperatura de acabado, peso de más y peso de menos), la retención en el
-Skinpass y el registro de tensión de enrollado. Usar como resultado una etiqueta que es una regla sería un caso de fuga
-de información~\cite{kaufman2012}.
-
-\paragraph{Complemento predictivo} El modelo se entrena por bloques de variables (producto y dimensión; más corona y
-temperaturas del MC4; más rodillos y consignas del Skinpass). La partición temporal entrena con las tandas de enero a
-agosto y evalúa en las siguientes.
+Skinpass y el registro de tensión de enrollado.
 
 \section{Comprobaciones y complemento predictivo}
 \label{sec:anexo-comprobaciones}
-\paragraph{V1, control negativo} Para las inclusiones no detectamos asociación con la corrección ni con el defecto de
-inspector (\CtAbsYIncl~kN \CtAbsYInclIC{} y \CtInspIncl{} puntos \CtInspInclIC), pero sí con la retención: \CtRetIncl{}
-puntos \CtRetInclIC. La única asociación llamativa con la retención, la de la temperatura fuera de tolerancia
-(\CtRetTemp{} puntos \CtRetTempIC, $q$ = \CtRetTempQ), baja a \RetTempAjDictamen{} al ajustar por el dictamen del MC4 y
+\paragraph{V1, control negativo y arrastre} Para las inclusiones no detectamos asociación con la corrección ni con el
+defecto de inspector (\CtAbsYIncl~kN \CtAbsYInclIC{} y \CtInspIncl{} puntos \CtInspInclIC). Con la retención sí
+(\CtRetIncl{} puntos \CtRetInclIC), y no es un control fallido: el diagrama contiene el camino de las inclusiones a las
+etiquetas del MC4 y de estas a las del Skinpass, es decir, arrastre de lo que el rollo ya traía. El mismo arrastre
+explica parte de la única asociación llamativa con la retención, la de la temperatura fuera de tolerancia
+(\CtRetTemp{} puntos \CtRetTempIC, $q$ = \CtRetTempQ), que baja a \RetTempAjDictamen{} al ajustar por el dictamen del MC4 y
 a \RetTempAjDefecto{} \RetTempAjDefectoIC{} al ajustar por si el rollo trae un defecto con origen en el MC4; se reduce a
 la mitad, pero su intervalo aún excluye el cero.
 
@@ -180,7 +173,13 @@ MC4} (\emph{post hoc}): con efectos fijos de celda por tanda del MC4 quedan \NTm
 \NTmPasan{} contrastes pasan el control de descubrimientos falsos. La corona alta va con una magnitud de corrección
 \TmAbsYCorona~kN mayor \TmAbsYCoronaIC{} y con \TmInspCorona{} puntos de defecto de inspector \TmInspCoronaIC; la cuña,
 con \TmInspCuna{} \TmInspCunaIC, y la temperatura fuera de tolerancia, con \TmInspTemp{} \TmInspTempIC. La lectura es
-la misma que la del ajuste principal, y la asociación de la corona con la corrección se reduce.
+la misma que la del ajuste principal, y la asociación de la corona con la corrección se reduce. \emph{Errores
+agrupados por las dos tandas} (\emph{post hoc}): repetimos los \NDvContrastes{} contrastes principales y secundarios
+con errores agrupados a la vez por la tanda del MC4, donde se asigna la llegada, y la del
+Skinpass~\cite{cameron2015}. Los intervalos miden entre \DvAnchoMin{} y \DvAnchoMax{} veces
+los del agrupamiento principal, pasan el control de descubrimientos falsos los mismos \NCcPasan{} contrastes, y solo
+cambia la lectura de \NDvCambian: el intervalo de la temperatura de acabado con el defecto de enrollado, que excluía
+el cero por poco, ahora lo incluye.
 
 \paragraph{V3, forma del modelo} En las \NLogComparaciones{} comparaciones repetidas con regresión logística (defecto
 de inspector y defecto físico, cuatro exposiciones), la lectura coincide con la del modelo lineal en
@@ -194,8 +193,11 @@ esperado (más corona, bending más negativo). Con la medición continua, la mag
 \CcAbsYCorona~kN mayor por punto porcentual \CcAbsYCoronaIC; son \NCcPasan{} de los \NCcContrastes{} contrastes
 secundarios los que pasan el control de descubrimientos falsos, y para la cuña no detectamos asociación (\CcYCuna~kN por
 punto, \CcYCunaIC). Un confusor no medido que explicara \CHRV\,\% de la varianza residual de la corona y de la
-corrección bastaría para anular la asociación. Esa cifra y el cambio entre percentiles se calcularon con la
-especificación que solo incluye la corona y la temperatura de enrollado, cuya pendiente es de \PendCorona~kN.
+corrección bastaría para anular la asociación, y uno que explicara \CHRVa\,\%, para que dejara de distinguirse de
+cero al nivel $\alpha = 0.05$; como referencia, bastaría 1/\CHUnoEntre{} de la fuerza del producto. Los dos valores de
+robustez usan el estadístico $t$ de mínimos cuadrados ordinarios, como define el método~\cite{cinelli2020}
+(\emph{post hoc}; antes usábamos el de errores agrupados). Esas cifras y el cambio entre percentiles se calcularon con
+la especificación que solo incluye la corona y la temperatura de enrollado, cuya pendiente es de \PendCorona~kN.
 
 \paragraph{Complemento predictivo} La Tabla~\ref{tab:prediccion} compara el modelo con las referencias. El criterio
 fijado de antemano comparaba el modelo principal (todas las variables, con los hiperparámetros elegidos dentro de cada
@@ -210,12 +212,13 @@ las supera a todas: como el error se mide en valor absoluto, restar la \emph{med
 el experimento, sumar al preset la mediana histórica de su producto y dimensión bajaría $|\Y|$ en \ExpDeltaA~kN
 (desviación estándar de \ExpDeltaADE{} entre particiones) si el bending real no cambia al mover el preset, y en
 \ExpDeltaASigue~kN (\ExpDeltaASigueDE) si lo sigue con la pendiente observada entre rollos (\ExpPendRealPreset): en ese
-caso la corrección solo se desplaza una parte de la mediana, y desplazarla menos resulta mejor fuera de muestra. La
+caso la corrección solo se desplaza una parte de la mediana, y desplazarla menos resulta mejor fuera de muestra. Lo
+comprobamos sumando al preset una fracción de la mediana, de 0 a 1 (\emph{post hoc}): la baja es máxima,
+\ExpBajaOptima~kN, con \ExpFraccionOptima{} de la mediana, y con la mediana completa se pasa, lo que apunta a que las
+medianas por producto y dimensión, muchas calculadas con pocos rollos, se ajustan de más a la historia. La
 pendiente es una asociación entre rollos, no un efecto, así que son dos escenarios y no una estimación. Con una
 desviación estándar de $|\Y|$ dentro de tanda, producto y dimensión de \ExpTodoSigmaDentro~kN y
-\ExpTodoRollosSemana{} rollos por semana salen los volúmenes de la sección~\ref{sec:experimento}. Limitado al grupo más
-grande de tipo de material y norma (\ExpFamilia, \ExpFamiliaRollos{} rollos al año), el experimento tomaría unas
-\ExpFamASemRollo{} semanas.
+\ExpTodoRollosSemana{} rollos por semana salen los volúmenes de la sección~\ref{sec:experimento}.
 
 \begin{table}[tb]
 \centering
@@ -231,7 +234,7 @@ variables al anterior.}
 \section{Medidas secundarias y auditoría completa}
 \label{sec:anexo-llegada}
 La Tabla~\ref{tab:secundarias} da la descomposición de todas las medidas, incluido el indicador compuesto de ``mala
-condición'' de la Entrega~I, que conservamos aquí para dar continuidad. La Tabla~\ref{tab:auditoria} da las métricas
+condición'' de la Entrega~I. La Tabla~\ref{tab:auditoria} da las métricas
 completas de los \NAuCasos{} casos de la auditoría.
 
 \begin{table*}[tb]
@@ -256,8 +259,7 @@ la clase más frecuente. $^{*}$Caso agregado \emph{post hoc}.}
 
 \section{Tabla completa de contrastes examinados}
 \label{sec:anexo-contrastes}
-Examinamos \NContrastes{} contrastes. Cada uno, con su estimación, intervalo, unidades, valor $p$, valor $q$ de
-Benjamini--Hochberg cuando corresponde, rollos y grupos, está en \texttt{outputs/tablas/contrastes\_completos.csv}. La
+Examinamos \NContrastes{} contrastes. Cada uno, con su estimación, intervalo, valor $p$, valor $q$, rollos y grupos, está en \texttt{outputs/tablas/contrastes\_completos.csv}. La
 Tabla~\ref{tab:contrastes} los resume por familia. Incluye los análisis de la versión anterior de la pregunta (la
 pendiente de la corona por producto y sus alternativas de depuración), que ya no aparecen en el cuerpo.
 
@@ -273,12 +275,12 @@ Benjamini--Hochberg.}
 
 \section{Plan de análisis}
 \label{sec:anexo-plan}
-El plan (\texttt{docs/plan\_de\_analisis.md}) fija, antes de cada estimación, la pregunta, la unión y la población con
-sus exclusiones, los resultados, el conjunto de ajuste derivado del diagrama, el diagnóstico de soporte, los análisis,
-los anclajes de validación con sus criterios de refutación y los supuestos. Su bitácora registra, con fecha y motivo,
+El plan (\texttt{docs/plan\_de\_analisis.md}) fija, antes de cada estimación, la pregunta, la población, los
+resultados, el conjunto de ajuste, los análisis, los anclajes de validación con sus criterios de refutación y los
+supuestos. Su bitácora registra, con fecha y motivo,
 cada cambio. Los principales: la pregunta se replanteó para integrar los datos del Skinpass y la auditoría de etiquetas,
 como pidió la retroalimentación de la Entrega~I; el intervalo del exceso sobre el azar se calcula con mitades de tandas
 en lugar de remuestreo con reemplazo; la regla de lectura de los contrastes y el criterio de la auditoría se escribieron
-antes de la corrida formal; dos casos de la auditoría, el defecto físico y la comparación del modelo contra la media del
-producto se agregaron después de ver resultados y se marcan como \emph{post hoc}; y el indicador compuesto de ``mala
-condición'' pasó del cuerpo al anexo.
+antes de la corrida formal; y dos casos de la auditoría, el defecto físico y la comparación del modelo contra la media del
+producto se agregaron después de ver resultados y se marcan como \emph{post hoc}, igual que las comprobaciones de la
+última revisión (valor de robustez, errores por las dos tandas, fracción de la mediana y regla de paro).
