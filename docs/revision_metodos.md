@@ -1,0 +1,37 @@
+# Revisión independiente de `docs/metodos_y_modelos.md`
+
+*28-nov-2026 · Revisor que no hizo el análisis. Todo se corrió en local; no se modificó ningún otro archivo.*
+
+**En corto.** Los números del documento coinciden con las tablas. Lo que hay que corregir es la redacción: cuatro frases afirman más de lo que las tablas sostienen, y falta una fila registrada de antemano.
+
+## Qué revisé y salió bien
+
+- **Números.** Tabla de §1 (12 valores con su intervalo, más 77 / 14.6 / 22.9 y 50.8 / 27.1), tabla de §3 (10 filas), 95.5 % y 70 %, "8 comparaciones", "20 comparaciones" y los cuatro números de §4: todos coinciden con `outputs/tablas/`.
+- **Árboles.** Reproduje las 11 filas con mi propio código (mismas cifras). La validación por tanda es correcta y no encontré fuga de la etiqueta en las columnas candidatas. Probé árbol sin balancear, profundidad 3 y hojas de 1 rollo: **ningún "No" pasa a "Sí"**.
+- **Peso, regla a mano.** `Peso > Peso Máximo`: precisión 0.978, exhaustividad 1.000 (357 aciertos, 8 de más, 0 faltantes). `Peso < Peso Mínimo`: 0.983 y 0.998 (405, 7, 1).
+- **Logística.** La diferencia promedio de probabilidad está bien calculada; reproduje 5 de los 8 valores (−0.035, −0.022, 0.008, −0.036, 0.259) y el ajuste converge sin avisos. Mi remuestreo por tanda (40 réplicas, otra semilla) dio −0.36 a 0.19 contra −0.35 a 0.17 de la tabla.
+- **Temperatura.** TER | RF-Q8 son 336 rollos (0.8 %) y cargan 74 % de toda la variación de la desviación. Objetivo 200 °C, real 58.6 °C.
+- **Tensión de enrollado.** Primer registro: 19-sep-2025; ninguno antes. Desde esa fecha lo tiene 18.1 % de los rollos.
+
+## Hallazgos
+
+| # | Severidad | Dónde | Problema y evidencia | Cambio concreto |
+|---|---|---|---|---|
+| 1 | Alta | §3 "Qué afirmamos" y "Cómo leerlo" | "Esas etiquetas no sirven como medida de calidad" no sale de la auditoría. Para espesor, ancho y temperatura el árbol dice lo contrario: **no** son redundantes con el valor por rollo. La regla literal (espesor fuera de mínimo–máximo) acierta 1 de 31 031 defectos. 69 % de los registros de ESPESOR están ubicados en INICIO, FIN o INICIO-FIN y 99.5 % son automáticos: el sistema evalúa a lo largo del rollo. `Espesor Punta` y `Espesor Cola` vienen vacías, así que no se puede comprobar. Probé todas las columnas de espesor, ancho y temperatura (objetivo, entrada, final, barra) con árboles hasta profundidad 5: lo mejor fue 0.82 / 0.86 (espesor), 0.79 / 0.38 (ancho), 0.68 / 0.32 (T. enrollado), 0.80 / 0.47 (T. acabado). | Cambiar a: "El dictamen y el retenido repiten el dictamen de cada defecto. Los de peso son la tolerancia. Los de espesor, ancho y temperatura no se reconstruyen con ninguna columna por rollo; casi todos se registran en punta o cola. Son tan frecuentes (70 % en espesor) que no distinguen rollos, pero la auditoría no prueba que sean ruido." |
+| 2 | Alta | §1 "Qué afirmamos" y fila 1 de "dos frases" | "Más entre dimensiones y tandas que entre productos" es falso para la corrección: producto 8.8, dimensión 4.0. Además la corrección se mide **sobre la receta vigente**, que ya depende del producto; un ingeniero dirá que por eso el producto pesa poco. | "En la condición de llegada pesan más la dimensión y la tanda que el producto. En la corrección pesa la tanda (22.1), luego el producto (8.8) y poco la dimensión (4.0)." Quitar "Por eso una receta por producto absorbería poco". |
+| 3 | Alta | §2 "Qué afirmamos" y fila 2 de "dos frases" | "La corona sí va con un poco más de corrección" no sale de las 20 comparaciones que describe el párrafo: ahí corona alta da 14.9 kN (2.8 a 27.0), q = 0.16, `se_nota` = Falso. Sale de la corona como número continuo (`integrada_continuas.csv`): 3.6 kN por punto (1.3 a 6.0), q = 0.04. | Decir de qué tabla sale y dar ambos números. |
+| 4 | Media | §4 "Resultado" | (a) El "modelo completo" incluye rodillos y consignas, que el mismo texto dice que se descartaron como entrada. Con solo lo que se sabe antes (base + MC4) el modelo **pierde** contra la media del producto: 0.8 kN por tanda y 2.6 kN por fechas. (b) "Sobre el producto" debe decir "sobre el modelo base (norma, grado, dimensión)"; por fechas el bloque MC4 completo empeora 0.6 kN y el 1.1 es solo "ambas temperaturas". (c) La referencia fijada de antemano era producto × dimensión y contra ella el criterio se cumplió (4.2 y 2.1 kN; `exito: true`); la media del producto se agregó después. (d) Con error absoluto la referencia justa es la **mediana**: la mediana del producto da 123.8 kN y el modelo 130.9. (e) "Por fechas" es una sola partición. | Reescribir el párrafo con esos cinco puntos. La conclusión ("no mejora de forma clara") se sostiene y queda más fuerte. |
+| 5 | Media | §3, tabla | Falta el caso (c) registrado: RETENIDO en el Skinpass ← retenido MC4, trae defecto MC4, número de defectos: 0.34 / 1.00, "No". Solo aparece la versión post hoc. | Agregar la fila antes de la post hoc. |
+| 6 | Media | §3 y fila 3 de "dos frases" | La "otra columna" es la misma decisión, vista defecto por defecto. Está dicho en "Cómo leerlo", pero la fila de las dos frases lo presenta como hallazgo limpio y no dice que la versión fijada antes falló. El 1.00 / 1.00 del MC4 es 0.998 / 0.999 (87 rollos no coinciden). | "El dictamen del rollo es RETENIDO cuando alguno de sus defectos lo es (post hoc; 87 excepciones). Con el número de defectos, que fue lo registrado, no se reconstruye. Falta saber qué decide el dictamen de cada defecto." |
+| 7 | Media | §2, logística | "Misma lectura" se cumple según el criterio fijado, pero los 8 intervalos incluyen el cero en ambos modelos; en 3 de 8 el signo cambia y un valor difiere 17 veces (−0.02 contra −0.37). El ajuste es más grueso de lo que dice: 26.3 % de los rollos cae en "OTRO" y los términos se suman, sin cruzarse. Con 1.4 % de defecto físico, un intervalo de −0.6 a 1.1 no descarta cambios grandes. | Agregar esas tres cosas. En "dos frases", cambiar "no tienen más defectos" por "no se detecta que tengan más". |
+| 8 | Baja | §1, excepción de temperatura | Quitar RF-Q8 se decidió después de ver el resultado y la bitácora solo declara el descriptivo por producto. Objetivo 200 °C con 59 °C reales puede ser un tope o un límite del pirómetro. Otros productos chicos también traen desfase (−22 a −37 °C, 34 a 42 rollos). | Marcar "(post hoc)", dar la dimensión sin RF-Q8 (12.5) y anotar "confirmar con planta qué significa ese objetivo". |
+| 9 | Baja | §3, tabla | Precisión y exhaustividad dependen mucho de balancear clases (T. enrollado: 0.23 / 0.43 balanceado, 0.73 / 0.12 sin balancear). En espesor, decir siempre "sí" ya da precisión 0.70. | Una frase: "los valores cambian con el balanceo; el veredicto no". |
+| 10 | Baja | §2 y bitácora | "La regla se fijó antes": la bitácora v2.1 admite que parte de los números ya se había visto. La bitácora dice 88.5 % de rollos con algún defecto; la tabla dice 95.5 %. | Agregar la salvedad y aclarar de qué población es cada cifra. |
+
+## Sobre la mezcla de tandas en la tabla de §1
+
+Está bien rotulada ("del MC4" / "del Skinpass" en cada celda y en la línea 9). Faltan dos aclaraciones: la fila de corrección tiene 44 272 rollos y las de corona y cuña 43 208; y "tanda" en la tabla es tanda **dentro de** producto y dimensión (grupos de 2 a 3 rollos), no la tanda completa.
+
+## Lo que no revisé
+
+No volví a correr las permutaciones ni los intervalos de §1, ni las 200 réplicas de la logística, ni el modelo lineal de efectos fijos. No comprobé cuántas comparaciones entran en la corrección de la tabla de variables continuas.
