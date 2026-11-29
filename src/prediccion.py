@@ -152,3 +152,25 @@ def resumen(t: pd.DataFrame) -> pd.DataFrame:
     out["particiones"] = g.size()
     out["particiones_donde_modelo_mejora_MAE"] = g["MAE_dif"].apply(lambda s: int((s < 0).sum()))
     return out.reset_index()
+
+
+# ----------------------------------------------------------------------------- experimento (bitácora v2.5, post hoc)
+def sensibilidad_recentrado(d: pd.DataFrame, pendiente: float, n_splits: int = 5) -> pd.DataFrame:
+    """|Y| fuera de muestra si al preset se le suma la mediana histórica de Y de su producto × dimensión.
+
+    Dos escenarios: el bending real no cambia al mover el preset (Y pasa a Y − m), o lo sigue con la
+    ``pendiente`` observada entre rollos (Y pasa a Y − (1 − pendiente)·m). Mismas particiones agrupadas
+    por programa del Skinpass que el cálculo original del notebook 10.
+    """
+    from sklearn.model_selection import GroupKFold
+
+    filas = []
+    for k, (i_tr, i_te) in enumerate(GroupKFold(n_splits=n_splits).split(d, groups=d["programa_skp"])):
+        tr, te = d.iloc[i_tr], d.iloc[i_te]
+        med = tr.groupby(["producto", "dimension"])["y_corr"].median()
+        m = pd.Series(med.reindex(pd.MultiIndex.from_frame(te[["producto", "dimension"]])).to_numpy(), index=te.index)
+        m = m.fillna(tr["y_corr"].median())
+        filas.append({"particion": k + 1, "receta_vigente": te["y_corr"].abs().mean(),
+                      "real_no_cambia": (te["y_corr"] - m).abs().mean(),
+                      "real_sigue_al_preset": (te["y_corr"] - (1 - pendiente) * m).abs().mean()})
+    return pd.DataFrame(filas)
