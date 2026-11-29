@@ -15,72 +15,75 @@ from .visualizacion import ANCHO_DOBLE, AZUL, GRIS, NARANJA, ROJO, VERDE
 # ---------------------------------------------------------------------------- mapa del proceso
 ETAPAS = [
     # (nombre, línea, datos que usamos)
-    ("Horno y\ndesbaste", "MC4", "Producto y dimensión\npedidos (Norma, Grado,\nespesor y ancho obj.)"),
-    ("Tren acabador\nF1–F7", "MC4", "Corona y cuña de\nsalida; espesor real;\nprograma del MC4"),
-    ("Mesa de\nenfriamiento\ny enrollado", "MC4", "T. de enrollado\nreal y objetivo;\ndefectos e inclusiones"),
-    ("Skinpass de\nPesquería\n(SKP_PSQ)", "SKP", "Preset y bending real;\nfuerza, tensiones,\nelongación; programa\ny rodillo de trabajo"),
-    ("Decapado (DEC3)\ny laminado en frío\n(DECAPADO, FRIO)", "OTRO", "Sin datos (solo la\nruta teórica); CALIENTE\nsale del Skinpass"),
+    ("Horno y\ndesbaste", "MC4", "Producto y dimensión\npedidos (norma, grado,\nespesor y ancho)"),
+    ("Tren acabador\nF1–F7", "MC4", "Corona y cuña de\nsalida; espesor;\ntanda del MC4"),
+    ("Mesa de\nenfriamiento\ny enrollado", "MC4", "T. de enrollado;\ndefectos y dictamen\ndel MC4"),
+    ("Skinpass de\nPesquería", "SKP", "Preset y bending real;\ntanda del Skinpass;\ndefectos y retención"),
+    ("Decapado y\nlaminado en frío", "OTRO", "Sin datos (solo la\nruta teórica)"),
 ]
 
 
-def mapa_proceso_skp(n_mc4: int = 149_734, n_skp: int = 58_786, desfase_h: float = 125.0):
-    fig, ax = plt.subplots(figsize=(ANCHO_DOBLE, 2.35), layout="none")
+def mapa_proceso_skp(n_mc4: int = 149_734, n_skp: int = 58_786, desfase_h: float = 125.0, pct_liga: float | None = None):
+    fig, ax = plt.subplots(figsize=(ANCHO_DOBLE, 2.45), layout="none")
     fig.subplots_adjust(0.005, 0.005, 0.995, 0.995)
     ax.set_xlim(0, 10)
-    ax.set_ylim(-0.05, 3.45)
+    ax.set_ylim(-0.05, 3.65)
     ax.axis("off")
-    w, h, y0 = 1.62, 0.95, 1.6
+    w, h, y0 = 1.62, 0.95, 1.8
     xs = [0.12 + i * 2.0 for i in range(len(ETAPAS))]
     colores = {"MC4": AZUL, "SKP": NARANJA, "OTRO": GRIS}
     for i, (x, (nombre, linea, datos)) in enumerate(zip(xs, ETAPAS)):
         c = colores[linea]
         ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0.03", fc="white", ec=c,
                                     lw=1.4, ls="--" if linea == "OTRO" else "-"))
-        ax.text(x + w / 2, y0 + h / 2, nombre, ha="center", va="center", fontsize=8 if linea != "OTRO" else 7.3, weight="bold",
+        ax.text(x + w / 2, y0 + h / 2, nombre, ha="center", va="center", fontsize=8.4, weight="bold",
                 color="black" if linea != "OTRO" else GRIS)
-        ax.text(x + w / 2, y0 - 0.12, datos, ha="center", va="top", fontsize=7.5, color=c, linespacing=1.15)
+        ax.text(x + w / 2, y0 - 0.12, datos, ha="center", va="top", fontsize=8, color="black" if linea != "OTRO" else GRIS, linespacing=1.15)
         if i < len(ETAPAS) - 1:
             ax.add_patch(FancyArrowPatch((x + w + 0.04, y0 + h / 2), (xs[i + 1] - 0.04, y0 + h / 2),
                                          arrowstyle="-|>", mutation_scale=11, color="black", lw=1.1))
     # bandas de fuente de datos
     def banda(x0, x1, texto, c):
-        ax.add_patch(FancyBboxPatch((x0, 2.78), x1 - x0, 0.6, boxstyle="round,pad=0.02",
+        ax.add_patch(FancyBboxPatch((x0, 2.98), x1 - x0, 0.6, boxstyle="round,pad=0.02",
                                     fc=c, ec="none", alpha=0.13))
-        ax.text((x0 + x1) / 2, 3.08, texto, ha="center", va="center", fontsize=7.6, color="black",
+        ax.text((x0 + x1) / 2, 3.28, texto, ha="center", va="center", fontsize=8, color="black",
                 linespacing=1.1)
-    banda(xs[0], xs[2] + w, f"Archivo MC4_PSQ 2025: 24 quincenas, {n_mc4:,} rollos (un renglón por rollo)", AZUL)
-    banda(xs[3] - 0.05, xs[3] + w + 0.05, f"SKP_PSQ 2025: 12 meses,\n{n_skp:,} piezas", NARANJA)
+    banda(xs[0], xs[2] + w, f"MC4, 2025: 24 archivos quincenales, {n_mc4:,} rollos", AZUL)
+    banda(xs[3] - 0.05, xs[3] + w + 0.05, f"Skinpass, 2025: 12 meses,\n{n_skp:,} registros", NARANJA)
     # llave de unión y desfase (pie de la figura)
-    ax.text(5.0, 0.05, f"Unión por rollo: Material Salida (MC4) = Material Entrada (Skinpass).  "
-            f"Desfase mediano MC4 → Skinpass: {desfase_h:.0f} h.", ha="center", va="bottom", fontsize=7.6, color=ROJO)
+    liga = f" Liga el {pct_liga:.1f} % de los registros del Skinpass." if pct_liga else ""
+    ax.text(5.0, 0.0, f"Unión por rollo: Material Salida (MC4) = Material Entrada (Skinpass).\n{liga.strip()} "
+            f"Tiempo mediano entre el MC4 y el Skinpass: {desfase_h:.0f} h.", ha="center", va="bottom", fontsize=8,
+            color="black", linespacing=1.2)
     return fig
 
 
 # ---------------------------------------------------------------------------- diagrama causal
+X1, X2, X3, X4 = 1.05, 3.45, 5.95, 8.45
 NODOS = {
-    # clave: (x, y, texto, estilo)
-    "periodo": (1.05, 5.05, "Periodo (mes)", "obs"),
-    "pedido": (3.55, 5.05, "Pedido: producto\ny dimensión", "obs"),
-    "prog": (6.2, 5.05, "Programa del Skinpass\n(rodillo de trabajo,\noperador, campaña)", "obs"),
-    "preset": (8.85, 5.05, "Preset de bending\n(receta)", "obs"),
-    "rodmc4": (1.05, 3.05, "Estado de rodillos\ny medidores del MC4", "no_obs"),
-    "corona": (3.55, 3.05, "Corona relativa\nde salida del MC4", "expo"),
-    "planeza": (6.2, 3.05, "Planeza y esfuerzos\nde entrada al Skinpass", "no_obs"),
-    "bend": (8.85, 3.05, "Bending real (lazo\nautomático de planeza)\nY = real − preset", "resultado"),
-    "inclus": (1.05, 1.15, "Inclusiones del MC4\n(control negativo)", "obs"),
-    "temp": (3.55, 1.15, "Desv. de T. de enrollado\n(exposición secundaria)", "expo2"),
-    "simul": (6.2, 1.15, "Fuerza, tensiones y\nelongación reales", "simul"),
-    "etiq": (8.85, 1.15, "Dictamen, defectos,\nretenido (MC4 y SKP)", "posterior"),
+    # clave: (x, y, texto, estilo). El periodo va aparte, como una banda arriba (influye en casi todo).
+    "pedido": (X2, 4.6, "Pedido: producto\ny dimensión", "obs"),
+    "prog": (X3, 4.6, "Tanda del Skinpass\n(rodillo de trabajo,\noperador)", "obs"),
+    "preset": (X4, 4.6, "Preset de bending\n(receta)", "obs"),
+    "tandamc4": (X1, 2.85, "Tanda del MC4\n(rodillos y estado\ndel molino)", "obs"),
+    "llegada": (X2, 2.85, "Condición de llegada:\ncorona, cuña y\ntemperatura", "expo"),
+    "planeza": (X3, 2.85, "Planeza de entrada\nal Skinpass", "no_obs"),
+    "bend": (X4, 2.85, "Corrección de bending\n(lazo automático)\nY = real − preset", "resultado"),
+    "inclus": (X1, 1.15, "Inclusiones del acero\n(control negativo)", "obs"),
+    "etiqmc4": (X2, 1.15, "Etiquetas del MC4:\ndefectos automáticos\ny dictamen", "posterior"),
+    "planezasal": (X3, 1.15, "Planeza de salida\ndel Skinpass", "no_obs"),
+    "etiqskp": (X4, 1.15, "Etiquetas del Skinpass:\ndefecto de inspector\ny retenido", "posterior"),
 }
 ARISTAS = [
-    # (origen, destino, tipo)  tipo: conf | expo | normal | noobs | simul
-    ("periodo", "pedido", "conf"), ("periodo", "corona", "conf"), ("periodo", "prog", "normal", "arriba"),
-    ("pedido", "corona", "conf"), ("pedido", "preset", "conf", "arriba"), ("pedido", "prog", "normal"),
+    # (origen, destino, tipo)  tipo: conf | expo | normal | noobs
+    ("pedido", "llegada", "conf"), ("pedido", "preset", "conf", "arriba"), ("pedido", "prog", "normal"),
     ("prog", "preset", "normal"), ("prog", "bend", "normal"), ("preset", "bend", "normal"),
-    ("rodmc4", "corona", "normal"), ("rodmc4", "planeza", "noobs", "abajo"),
-    ("corona", "planeza", "expo"), ("planeza", "bend", "expo"), ("temp", "planeza", "normal"),
-    ("bend", "simul", "simul"), ("bend", "etiq", "normal"), ("inclus", "etiq", "normal", "abajo"),
+    ("tandamc4", "llegada", "normal"), ("tandamc4", "planeza", "noobs", "abajo"),
+    ("llegada", "planeza", "expo"), ("planeza", "bend", "expo"),
+    ("llegada", "etiqmc4", "normal"), ("inclus", "etiqmc4", "normal"), ("etiqmc4", "etiqskp", "normal", "abajo"),
+    ("bend", "planezasal", "noobs"), ("planezasal", "etiqskp", "noobs"),
 ]
+Y_BANDA = 6.3   # centro de la banda del periodo
 ESTILOS = {
     "obs": dict(fc="white", ec="black", ls="-"),
     "no_obs": dict(fc="#e9e9e9", ec=GRIS, ls="--"),
@@ -93,18 +96,18 @@ ESTILOS = {
 
 
 def diagrama_causal_final():
-    fig, ax = plt.subplots(figsize=(ANCHO_DOBLE, 4.25), layout="none")
+    fig, ax = plt.subplots(figsize=(ANCHO_DOBLE, 4.45), layout="none")
     fig.subplots_adjust(0.005, 0.005, 0.995, 0.995)
     ax.set_xlim(-0.15, 10.05)
-    ax.set_ylim(-0.95, 6.25)
+    ax.set_ylim(-0.95, 6.62)
     ax.axis("off")
-    W, H = 2.12, 0.98
+    W, H = 2.0, 0.98
     caja = {}
     for k, (x, y, t, est) in NODOS.items():
         st = ESTILOS[est]
         ax.add_patch(FancyBboxPatch((x - W / 2, y - H / 2), W, H, boxstyle="round,pad=0.03",
                                     fc=st["fc"], ec=st["ec"], ls=st["ls"], lw=1.3))
-        ax.text(x, y, t, ha="center", va="center", fontsize=7.7, linespacing=1.12,
+        ax.text(x, y, t, ha="center", va="center", fontsize=8, linespacing=1.12,
                 weight="bold" if est in ("expo", "resultado") else "normal")
         caja[k] = (x, y)
 
@@ -138,23 +141,37 @@ def diagrama_causal_final():
             cs = "arc3,rad=0"
         ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle=flecha, mutation_scale=10, color=e["color"],
                                      lw=e["lw"], ls=e["ls"], connectionstyle=cs))
+    # banda del periodo: influye en la mezcla de pedidos, en las tandas de las dos líneas y en lo que se registra
+    ax.add_patch(FancyBboxPatch((0.05, Y_BANDA - 0.25), 9.4, 0.5, boxstyle="round,pad=0.03", fc="white", ec="black", lw=1.3))
+    ax.text(4.75, Y_BANDA, "Periodo (mes): cambia la mezcla de pedidos, el estado de las dos líneas y lo que se registra",
+            ha="center", va="center", fontsize=8)
+    rojo = estilo_arista["conf"]
+    for clave in ("tandamc4", "pedido", "prog"):
+        x, y = caja[clave]
+        ax.add_patch(FancyArrowPatch((x, Y_BANDA - 0.31), (x, y + H / 2 + 0.07), arrowstyle="-|>", mutation_scale=10,
+                                     color=rojo["color"], lw=rojo["lw"]))
+    xs, ys = caja["etiqskp"]   # hacia las etiquetas del Skinpass, por el margen derecho
+    ax.plot([9.45 + 0.03, 9.8, 9.8], [Y_BANDA, Y_BANDA, ys], color=rojo["color"], lw=rojo["lw"], solid_capstyle="butt",
+            solid_joinstyle="miter")
+    ax.add_patch(FancyArrowPatch((9.8, ys), (xs + W / 2 + 0.07, ys), arrowstyle="-|>", mutation_scale=10,
+                                 color=rojo["color"], lw=rojo["lw"], shrinkA=0))
     # leyenda: cajas (fila 1) y flechas (fila 2)
-    ley = [("observado", "obs"), ("no observado", "no_obs"), ("exposición", "expo"),
-           ("resultado", "resultado"), ("posterior (no explica)", "posterior"), ("simultáneo", "simul")]
+    ley = [("observado", "obs"), ("no medido", "no_obs"), ("condición de llegada", "expo"),
+           ("lo que el Skinpass corrige", "resultado"), ("etiqueta de calidad", "posterior")]
     for i, (texto, est) in enumerate(ley):
         st = ESTILOS[est]
-        x = -0.05 + i * 1.66 + (0.25 if i == 5 else 0)
+        x = [-0.05, 1.5, 3.05, 5.35, 8.05][i]
         ax.add_patch(FancyBboxPatch((x, -0.62), 0.22, 0.2, boxstyle="round,pad=0.01", fc=st["fc"],
                                     ec=st["ec"], ls=st["ls"]))
-        ax.text(x + 0.3, -0.52, texto, fontsize=7.4, va="center")
-    ley2 = [("camino cerrado por el ajuste {producto, dimensión, mes}", "conf"),
-            ("camino de la pregunta", "expo"), ("confusión no medida", "noobs")]
+        ax.text(x + 0.3, -0.52, texto, fontsize=7.8, va="center")
+    ley2 = [("cerrado al comparar dentro de producto, dimensión y mes", "conf"),
+            ("lo que se contrasta", "expo"), ("pasa por algo no medido", "noobs")]
     for i, (texto, tipo) in enumerate(ley2):
         e = estilo_arista[tipo]
-        x = [-0.05, 5.05, 7.45][i]
+        x = [-0.05, 5.35, 7.45][i]
         ax.add_patch(FancyArrowPatch((x, -0.85), (x + 0.4, -0.85), arrowstyle="-|>", mutation_scale=9,
                                      color=e["color"], lw=e["lw"], ls=e["ls"]))
-        ax.text(x + 0.5, -0.85, texto, fontsize=7.4, va="center")
+        ax.text(x + 0.5, -0.85, texto, fontsize=7.8, va="center")
     return fig
 
 

@@ -208,4 +208,4 @@ def tabla_latex(df: pd.DataFrame, ruta, columnas: dict[str, str], formatos: dict
         lineas.append(" & ".join(celdas).replace("%", r"\%").replace("_", r"\_") + r" \\")
     lineas += ["\\bottomrule", "\\end{tabular}"]
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text("\n".join(lineas) + "\n")
+    ruta.write_text("\n".join(lineas) + "\n", encoding="utf-8")

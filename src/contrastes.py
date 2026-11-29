@@ -1,8 +1,9 @@
 """Tabla completa de contrastes examinados (plan, sección 11) → ``outputs/tablas/contrastes_completos.csv``.
 
-Reúne, desde las salidas de los notebooks 08–10, todo lo que se estimó (no solo lo que aparece
+Reúne, desde las salidas de los notebooks 08–13, todo lo que se estimó (no solo lo que aparece
 en el cuerpo del artículo), con estimación, intervalo, unidades, valor p y valor q de
-Benjamini–Hochberg donde corresponde.
+Benjamini–Hochberg donde corresponde. ``consolidar()`` reúne lo de los notebooks 08–10;
+``consolidar(ampliada=True)`` agrega lo de los notebooks 11–13 (lo llama el notebook 14).
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ def _leer(nombre: str) -> pd.DataFrame:
     return pd.read_csv(TABLAS_DIR / nombre)
 
 
-def consolidar() -> pd.DataFrame:
+def consolidar(ampliada: bool = False) -> pd.DataFrame:
     filas = []
     add = lambda **k: filas.append({c: k.get(c) for c in COLS})
 
@@ -83,11 +84,77 @@ def consolidar() -> pd.DataFrame:
         add(familia="12 experimento: tamaño del efecto", contraste="lo que agrega diferenciar por producto al recentrado global",
             resultado="|Y|", estimacion=dif.mean(), unidades="kN (media de 5 particiones agrupadas)",
             nota=f"DE entre particiones {dif.std():.2f}")
+    if ampliada:
+        _ampliar(add)
     t = pd.DataFrame(filas, columns=COLS)
     t.insert(0, "id", range(1, len(t) + 1))
     t.to_csv(TABLAS_DIR / "contrastes_completos.csv", index=False)
     tabla_resumen(t)
     return t
+
+
+UNIDAD = {"y_corr": "kN", "abs_y": "kN", "d_inspector": "pp", "d_enrollado": "pp", "d_retenido": "pp", "d_fisico": "pp",
+          "d_marca_corre": "pp"}
+
+
+def _ampliar(add) -> None:
+    """Contrastes de los notebooks 11–13 (bitácora v2.0 a v2.2)."""
+    def descomp(nombre, fam, por, resultado_fijo=None):
+        d = _leer(nombre)
+        if resultado_fijo:
+            d = d.assign(resultado=resultado_fijo)
+        for _, r in d.iterrows():
+            add(familia=fam, contraste=f"exceso sobre el azar: {r['nivel']} ({r[por]})", resultado=r["resultado"],
+                estimacion=100 * r["exceso"], ic_inf=100 * r.get("exceso_ic_inf", float("nan")),
+                ic_sup=100 * r.get("exceso_ic_sup", float("nan")), unidades="% de la SC del resultado",
+                rollos=r["rollos"], grupos=r["grupos_en_el_nivel"])
+
+    descomp("h_descomposicion_llegada.csv", "8.H descomposición de la condición de llegada", "orden")
+    descomp("integrada_descomposicion.csv", "8.G descomposición de resultados del Skinpass", "ultimo_nivel")
+    descomp("integrada_fisico_descomposicion.csv", "8.G post hoc: descomposición del defecto físico", "ultimo_nivel", "d_fisico")
+
+    def contr(nombre, fam, extra=None, filtro=None):
+        d = _leer(nombre)
+        if filtro is not None:
+            d = d[filtro(d)]
+        for _, r in d.iterrows():
+            sufijo = f" [{r[extra]}]" if extra else ""
+            add(familia=fam, contraste=f"{r['exposicion']} → {r['resultado']}{sufijo}", resultado=r["resultado"],
+                estimacion=r["efecto"], ic_inf=r["ic_inf"], ic_sup=r["ic_sup"],
+                unidades=UNIDAD.get(r["resultado"], "") + " por unidad de la exposición", p=r["p"], q_bh=r.get("q_bh"),
+                rollos=r["rollos"], grupos=r.get("programas"))
+
+    contr("integrada_principal.csv", "8.G contrastes principales (criterios de llegada)")
+    contr("integrada_continuas.csv", "8.G contrastes secundarios (mediciones continuas)")
+    contr("integrada_control_negativo.csv", "8.G control negativo (inclusiones)")
+    contr("integrada_robustez.csv", "8.G robustez (seis alternativas; la de cortes, en dos variantes)", extra="alternativa")
+    contr("integrada_arrastre.csv", "8.G arrastre: retenido ajustando por el MC4", extra="ajuste",
+          filtro=lambda d: d["ajuste"].ne("sin ajuste"))
+    contr("integrada_fisico_contrastes.csv", "8.G post hoc: defecto físico", extra="familia")
+    contr("integrada_solo_celdas_con_defecto.csv", "8.G post hoc: solo celdas con algún defecto")
+    if (TABLAS_DIR / "integrada_dentro_tanda_mc4.csv").exists():
+        contr("integrada_dentro_tanda_mc4.csv", "8.G post hoc: dentro de la misma tanda del MC4", extra="familia")
+    for _, r in _leer("integrada_comprobacion_enrollado.csv").iterrows():
+        add(familia="8.G exploratorio: resultado de la comprobación de enrollado", contraste=f"{r['criterio']} → la marca se corre",
+            resultado="d_marca_corre", estimacion=r["efecto_dentro_de_celda_pp"], ic_inf=r["ic_inf"], ic_sup=r["ic_sup"],
+            unidades="pp", p=r["p"], rollos=r["rollos_en_la_regresion"])
+    for _, r in _leer("h_logistica.csv").iterrows():
+        add(familia="8.H regresión logística (comprobación)", contraste=f"{r['exposicion']} → {r['resultado']}",
+            resultado=r["resultado"], estimacion=r["dif_pp"], ic_inf=r["ic_inf"], ic_sup=r["ic_sup"],
+            unidades="pp (diferencia promedio de probabilidad)", rollos=r["rollos"],
+            nota=f"IC por remuestreo de programas ({int(r['replicas'])} réplicas)")
+    for nombre, fam in [("h_auditoria_arboles.csv", "8.H auditoría de etiquetas con árboles"),
+                        ("h_auditoria_arboles_post_hoc.csv", "8.H auditoría de etiquetas (casos post hoc)")]:
+        for _, r in _leer(nombre).iterrows():
+            add(familia=fam, contraste=f"{r['etiqueta']} ← {r['columnas']}", resultado=r["caso"], estimacion=r["F1"],
+                unidades="F1 fuera de muestra", rollos=r["rollos"],
+                nota=f"precisión {r['precision']:.3f}, exhaustividad {r['exhaustividad']:.3f}, exactitud {r['exactitud']:.3f} "
+                     f"(clase mayoritaria {r['exactitud_clase_mayoritaria']:.3f}); regla: {'sí' if r['es_regla'] else 'no'}")
+    pv = _leer("prediccion_v2_bloques.csv")
+    for (esq, mod), g in pv.groupby(["esquema", "modelo"], sort=False):
+        add(familia="8.F predicción v2 (bloques de variables)", contraste=f"{esq}: {mod}", resultado="Y",
+            estimacion=g["MAE"].mean(), unidades="kN (error absoluto medio)",
+            nota=f"{len(g)} particiones; DE {g['MAE'].std():.2f}" if len(g) > 1 else "1 partición")
 
 
 def tabla_resumen(t: pd.DataFrame) -> None:
@@ -99,12 +166,13 @@ def tabla_resumen(t: pd.DataFrame) -> None:
         qmin = g["q_bh"].min() if g["q_bh"].notna().any() else None
         filas.append((fam, len(g), g["estimacion"].min(), g["estimacion"].max(),
                       f"{excl} de {len(con_ic)}" if excl is not None else "--",
-                      f"{qmin:.2f}" if qmin is not None else "--", str(g["unidades"].iloc[0])))
-    lineas = [r"\begin{tabular}{L{4.6cm}rrrlrL{4.2cm}}", r"\toprule",
+                      f"{qmin:.2f}" if qmin is not None else "--",
+                      str(g["unidades"].iloc[0]) if g["unidades"].nunique() == 1 else "kN o pp, según el resultado"))
+    lineas = [r"\begin{tabular}{L{5.8cm}rrrlrL{4.0cm}}", r"\toprule",
               r"Familia & $n$ & Mín. & Máx. & IC excluye 0 & $q_{\min}$ & Unidades \\", r"\midrule"]
     for fam, n, lo, hi, ex, q, u in filas:
-        esc = lambda s: s.replace("%", r"\%").replace("_", r"\_").replace("|", r"$|$")
+        esc = lambda s: s.replace("%", r"\%").replace("_", r"\_").replace("|", r"$|$").replace("−", "$-$")
         num = lambda v: f"{v:,.2f}".replace("-", "−")
         lineas.append(f"{esc(fam)} & {n} & {num(lo)} & {num(hi)} & {ex} & {q} & {esc(u)} \\\\")
     lineas += [r"\bottomrule", r"\end{tabular}"]
-    (TABLAS_DIR / "tabla_contrastes_resumen.tex").write_text("\n".join(lineas) + "\n")
+    (TABLAS_DIR / "tabla_contrastes_resumen.tex").write_text("\n".join(lineas) + "\n", encoding="utf-8")

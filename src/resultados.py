@@ -30,9 +30,9 @@ CLUSTER = "programa_skp"
 def guardar_cifras(d: dict) -> None:
     """Agrega cifras a ``outputs/tablas/cifras.json`` (se convierten en macros LaTeX)."""
     ruta = TABLAS_DIR / "cifras.json"
-    actual = json.loads(ruta.read_text()) if ruta.exists() else {}
+    actual = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
     actual.update({k: str(v) for k, v in d.items()})
-    ruta.write_text(json.dumps(dict(sorted(actual.items())), ensure_ascii=False, indent=1))
+    ruta.write_text(json.dumps(dict(sorted(actual.items())), ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def fmt(x: float, nd: int = 1) -> str:
