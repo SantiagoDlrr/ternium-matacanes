@@ -1,0 +1,42 @@
+{
+  "concentracion_programa": {
+    "grupos": 831,
+    "grupos_con_la_mitad": 53,
+    "pct_grupos_con_la_mitad": 6.377858002406739,
+    "pct_grupos_sin_defecto": 44.28399518652226,
+    "pct_rollos_en_esos_grupos": 10.390314419949403
+  },
+  "concentracion_dia": {
+    "grupos": 350,
+    "grupos_con_la_mitad": 30,
+    "pct_grupos_con_la_mitad": 8.571428571428571,
+    "pct_grupos_sin_defecto": 20.857142857142858,
+    "pct_rollos_en_esos_grupos": 9.728496566678714
+  },
+  "persistencia": {
+    "tasa_si_previo_con_defecto": 43.67245657568238,
+    "tasa_si_previo_sin_defecto": 3.3249640445603688,
+    "rollos_con_previo_con_defecto": 2418
+  },
+  "arrastre": {
+    "retenidos_skp": 3413,
+    "pct_retenidos_con_defecto_origen_mc4": 54.70260767653091,
+    "pct_retenidos_con_defecto_inspector_skp": 17.34544389100498,
+    "pct_retenidos_ya_retenidos_en_mc4": 67.7702900673894,
+    "c3_rollos": 930,
+    "c3_pct_trae_defecto_mc4": 9.46236559139785,
+    "no_c3_pct_trae_defecto_mc4": 4.524051334133505
+  },
+  "defecto_por_100kN_de_absY": {
+    "efecto_pp": 0.10781565045192472,
+    "ic_inf": -0.020182135845982732,
+    "ic_sup": 0.23581343674983218
+  },
+  "tasa_por_posicion_en_programa": {
+    "1.º": 7.46,
+    "2–3": 5.65,
+    "4–10": 5.32,
+    "11–30": 5.52,
+    ">30": 5.65
+  }
+}

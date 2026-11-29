@@ -1,0 +1,79 @@
+caso,etiqueta,columnas,rollos,pct_con_etiqueta,precision,exhaustividad,F1,exactitud,exactitud_clase_mayoritaria,es_regla,profundidad,regla_aprendida
+dictamen_mc4,Dictamen RETENIDO del MC4,n_defectos_mc4,44272,57.115106613661005,0.7194869308414511,0.6455350786996757,0.6805077856294165,0.6537992410552945,0.57115106613661,False,1,"|--- n_defectos_mc4 <= 2.50
+|   |--- class: 0
+|--- n_defectos_mc4 >  2.50
+|   |--- class: 1
+"
+def_espesor,Defecto ESPESOR (+/-) del MC4,espesor_sobre_min + espesor_bajo_max,44272,70.09170581857607,0.8853022553869372,0.6805452611904225,0.769536303179375,0.7142889410914348,0.7009170581857608,False,2,"|--- espesor_bajo_max <= 0.08
+|   |--- espesor_sobre_min <= 0.12
+|   |   |--- class: 1
+|   |--- espesor_sobre_min >  0.12
+|   |   |--- class: 1
+|--- espesor_bajo_max >  0.08
+|   |--- espesor_bajo_max <= 0.10
+|   |   |--- class: 0
+|   |--- espesor_bajo_max >  0.10
+|   |   |--- class: 0
+"
+def_ancho,Defecto ANCHO (+/-) del MC4,ancho_sobre_min + ancho_bajo_max,44272,12.021142031080592,0.4035031506995621,0.7098835024426907,0.5145386448757235,0.8389727141308276,0.8797885796891941,False,2,"|--- ancho_bajo_max <= 12.26
+|   |--- ancho_bajo_max <= 7.40
+|   |   |--- class: 1
+|   |--- ancho_bajo_max >  7.40
+|   |   |--- class: 1
+|--- ancho_bajo_max >  12.26
+|   |--- ancho_sobre_min <= 6.27
+|   |   |--- class: 1
+|   |--- ancho_sobre_min >  6.27
+|   |   |--- class: 0
+"
+def_te_pm,Defecto TEMP. DE ENROLLADO (+/-) del MC4,te_sobre_min + te_bajo_max,44254,10.853256202829122,0.23342293906810035,0.43389548199042266,0.30354671910276015,0.7839065395218512,0.8914674379717088,False,2,"|--- te_bajo_max <= 40.82
+|   |--- te_bajo_max <= 20.79
+|   |   |--- class: 1
+|   |--- te_bajo_max >  20.79
+|   |   |--- class: 0
+|--- te_bajo_max >  40.82
+|   |--- te_bajo_max <= 48.66
+|   |   |--- class: 1
+|   |--- te_bajo_max >  48.66
+|   |   |--- class: 1
+"
+def_ta_pm,Defecto TEMP. DE ACABADO (+/-) del MC4,ta_sobre_min + ta_bajo_max,44271,20.699780894942513,0.6153846153846154,0.6302924487123527,0.6227493261455526,0.8419281245058842,0.7930021910505749,False,2,"|--- ta_bajo_max <= 18.71
+|   |--- ta_bajo_max <= 15.53
+|   |   |--- class: 1
+|   |--- ta_bajo_max >  15.53
+|   |   |--- class: 1
+|--- ta_bajo_max >  18.71
+|   |--- ta_sobre_min <= -1.27
+|   |   |--- class: 1
+|   |--- ta_sobre_min >  -1.27
+|   |   |--- class: 0
+"
+def_peso_mas,Defecto PESO (+) del MC4,peso_bajo_max,44272,0.8063787495482472,0.9754098360655737,1.0,0.9875518672199171,0.9997967112396097,0.9919362125045176,True,1,"|--- peso_bajo_max <= -0.50
+|   |--- class: 1
+|--- peso_bajo_max >  -0.50
+|   |--- class: 0
+"
+def_peso_menos,Defecto PESO (-) del MC4,peso_sobre_min,44272,0.9170581857607517,0.9806295399515739,0.9975369458128078,0.989010989010989,0.9997967112396097,0.9908294181423924,True,1,"|--- peso_sobre_min <= -0.50
+|   |--- class: 1
+|--- peso_sobre_min >  -0.50
+|   |--- class: 0
+"
+retenido_skp,RETENIDO en el Skinpass,retenido_mc4 + trae_defecto_mc4 + n_defectos_skp,44272,7.709161546801591,0.34398306792985284,1.0,0.511886014248219,0.8529770509577159,0.9229083845319841,False,2,"|--- n_defectos_skp <= 0.50
+|   |--- class: 0
+|--- n_defectos_skp >  0.50
+|   |--- trae_defecto_mc4 <= 0.50
+|   |   |--- class: 1
+|   |--- trae_defecto_mc4 >  0.50
+|   |   |--- class: 1
+"
+registro_tension,Registro TENSIÓN DE ENROLLADO (Skinpass),dia_del_año + Espesor Objetivo,44272,3.9008854354897005,0.1806153523049459,0.9959467284308049,0.30577777777777776,0.8235905312612938,0.960991145645103,False,2,"|--- dia_del_año <= 261.50
+|   |--- Espesor Objetivo <= 1.26
+|   |   |--- class: 0
+|   |--- Espesor Objetivo >  1.26
+|   |   |--- class: 0
+|--- dia_del_año >  261.50
+|   |--- Espesor Objetivo <= 3.93
+|   |   |--- class: 1
+|   |--- Espesor Objetivo >  3.93
+|   |   |--- class: 1
+"

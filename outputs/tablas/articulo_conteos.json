@@ -1,0 +1,49 @@
+{
+ "tandas_mc4": 1571,
+ "mediana_rollos_tanda_mc4": 26.0,
+ "mediana_tandas_skp_por_tanda_mc4": 6.0,
+ "mediana_tandas_mc4_por_tanda_skp": 12.0,
+ "tandas_mc4_con_corona": 1566,
+ "rollos_con_corona": 43208,
+ "reg_tension": 2909,
+ "reg_tension_primera_fecha": "2025-09-19",
+ "reg_tension_sep": 63,
+ "reg_tension_oct_dic": 2846,
+ "reg_tension_aceptado": 2907,
+ "reg_espesor": 31031,
+ "pct_reg_espesor_automatico": 100.0,
+ "pct_reg_espesor_punta_cola": 77.3065644033386,
+ "ubicaciones_espesor": {
+  "FIN": 9915,
+  "INICIO": 9679,
+  "TODO": 7042,
+  "INICIO-FIN": 4395
+ },
+ "rollos_espesor_fuera_tolerancia": 30,
+ "soporte_criterios": {
+  "c2_corona": {
+   "rollos_con_criterio": 3501,
+   "celdas_con_ambos": 806,
+   "rollos_en_esas_celdas": 11255,
+   "rollos_con_criterio_en_esas_celdas": 3010
+  },
+  "c1_cuna": {
+   "rollos_con_criterio": 8384,
+   "celdas_con_ambos": 1660,
+   "rollos_en_esas_celdas": 23047,
+   "rollos_con_criterio_en_esas_celdas": 7296
+  },
+  "c3_temp": {
+   "rollos_con_criterio": 930,
+   "celdas_con_ambos": 344,
+   "rollos_en_esas_celdas": 5208,
+   "rollos_con_criterio_en_esas_celdas": 672
+  }
+ },
+ "pct_reg_espesor_todo": 22.693435596661406,
+ "pct_var_preset_tipo": 0.5486530621836905,
+ "pct_var_preset_producto": 11.273122230187195,
+ "pct_var_preset_producto_dimension": 22.746615253920822,
+ "preset_valores_distintos": 494,
+ "pct_rollos_registro_tension": 3.9008854354897
+}

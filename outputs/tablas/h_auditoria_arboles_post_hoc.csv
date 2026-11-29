@@ -1,0 +1,11 @@
+caso,etiqueta,columnas,rollos,pct_con_etiqueta,precision,exhaustividad,F1,exactitud,exactitud_clase_mayoritaria,es_regla,profundidad,regla_aprendida
+dictamen_mc4_b,Dictamen RETENIDO del MC4,n_defectos_mc4_retenidos,44272,57.115106613661005,0.997787523211252,0.9987740251522582,0.9982805304662332,0.9980348753162269,0.57115106613661,True,1,"|--- n_defectos_mc4_retenidos <= 0.50
+|   |--- class: 0
+|--- n_defectos_mc4_retenidos >  0.50
+|   |--- class: 1
+"
+retenido_skp_b,RETENIDO en el Skinpass,n_defectos_skp_retenidos,44272,7.709161546801591,1.0,1.0,1.0,1.0,0.9229083845319841,True,1,"|--- n_defectos_skp_retenidos <= 0.50
+|   |--- class: 0
+|--- n_defectos_skp_retenidos >  0.50
+|   |--- class: 1
+"

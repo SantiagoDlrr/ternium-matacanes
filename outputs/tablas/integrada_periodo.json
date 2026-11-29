@@ -1,0 +1,142 @@
+{
+  "pct_defectos_inspector_en_oct_dic": 72.36099919419823,
+  "pct_rollos_en_oct_dic": 20.116552222623778,
+  "tasa_ene_sep": 1.9397161115195385,
+  "tasa_oct_dic": 20.166180103301144,
+  "fraccion_explicada_por_periodo": 0.10087866561971048,
+  "fraccion_explicada_por_mes": 0.10323603000359394,
+  "por_mes": {
+    "1": {
+      "rollos": 3722,
+      "inspector": 1.209,
+      "enrollado": 0.591,
+      "forma": 0.188,
+      "superficie": 0.215,
+      "retenido": 7.953,
+      "absY": 130.052,
+      "Y_mediana": -46.0,
+      "mala_cond": 19.801
+    },
+    "2": {
+      "rollos": 3614,
+      "inspector": 1.799,
+      "enrollado": 0.719,
+      "forma": 0.526,
+      "superficie": 0.332,
+      "retenido": 6.752,
+      "absY": 112.457,
+      "Y_mediana": -44.0,
+      "mala_cond": 26.923
+    },
+    "3": {
+      "rollos": 4356,
+      "inspector": 0.964,
+      "enrollado": 0.298,
+      "forma": 0.39,
+      "superficie": 0.161,
+      "retenido": 9.32,
+      "absY": 134.934,
+      "Y_mediana": -48.0,
+      "mala_cond": 24.908
+    },
+    "4": {
+      "rollos": 4080,
+      "inspector": 1.667,
+      "enrollado": 0.637,
+      "forma": 0.245,
+      "superficie": 0.196,
+      "retenido": 6.74,
+      "absY": 125.506,
+      "Y_mediana": -44.0,
+      "mala_cond": 16.495
+    },
+    "5": {
+      "rollos": 4202,
+      "inspector": 2.213,
+      "enrollado": 1.119,
+      "forma": 0.071,
+      "superficie": 0.69,
+      "retenido": 5.735,
+      "absY": 130.785,
+      "Y_mediana": -41.0,
+      "mala_cond": 17.896
+    },
+    "6": {
+      "rollos": 3940,
+      "inspector": 2.005,
+      "enrollado": 1.193,
+      "forma": 0.025,
+      "superficie": 0.305,
+      "retenido": 6.904,
+      "absY": 130.448,
+      "Y_mediana": -40.0,
+      "mala_cond": 15.635
+    },
+    "7": {
+      "rollos": 4091,
+      "inspector": 1.784,
+      "enrollado": 0.489,
+      "forma": 0.147,
+      "superficie": 0.709,
+      "retenido": 7.235,
+      "absY": 157.394,
+      "Y_mediana": -58.0,
+      "mala_cond": 23.784
+    },
+    "8": {
+      "rollos": 4318,
+      "inspector": 2.362,
+      "enrollado": 1.042,
+      "forma": 0.139,
+      "superficie": 0.44,
+      "retenido": 9.148,
+      "absY": 139.444,
+      "Y_mediana": -49.0,
+      "mala_cond": 25.035
+    },
+    "9": {
+      "rollos": 3043,
+      "inspector": 3.911,
+      "enrollado": 3.155,
+      "forma": 0.131,
+      "superficie": 0.197,
+      "retenido": 6.54,
+      "absY": 150.323,
+      "Y_mediana": -45.0,
+      "mala_cond": 35.36
+    },
+    "10": {
+      "rollos": 4008,
+      "inspector": 18.812,
+      "enrollado": 18.014,
+      "forma": 0.1,
+      "superficie": 0.524,
+      "retenido": 7.784,
+      "absY": 134.704,
+      "Y_mediana": -33.0,
+      "mala_cond": 29.416
+    },
+    "11": {
+      "rollos": 4008,
+      "inspector": 22.28,
+      "enrollado": 21.282,
+      "forma": 0.15,
+      "superficie": 0.848,
+      "retenido": 10.03,
+      "absY": 132.424,
+      "Y_mediana": -46.0,
+      "mala_cond": 39.022
+    },
+    "12": {
+      "rollos": 890,
+      "inspector": 16.742,
+      "enrollado": 15.506,
+      "forma": 0.337,
+      "superficie": 0.449,
+      "retenido": 8.427,
+      "absY": 145.396,
+      "Y_mediana": -66.0,
+      "mala_cond": 44.157
+    }
+  }
+}

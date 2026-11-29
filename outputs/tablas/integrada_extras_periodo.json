@@ -1,0 +1,32 @@
+{
+  "tasa_por_mes": {
+    "1": 1.21,
+    "2": 1.8,
+    "3": 0.96,
+    "4": 1.67,
+    "5": 2.21,
+    "6": 2.01,
+    "7": 1.78,
+    "8": 2.36,
+    "9": 3.91,
+    "10": 18.81,
+    "11": 22.28,
+    "12": 16.74
+  },
+  "usuarios_con_300_rollos": 8,
+  "tasa_usuario_min": 1.0189460277025952,
+  "tasa_usuario_mediana": 4.80270252569265,
+  "tasa_usuario_max": 12.029755579171095,
+  "efecto_previo_con_defecto_pp": {
+    "efecto": 11.61290352039579,
+    "ic_inf": 9.035257453709868,
+    "ic_sup": 14.190549587081712
+  },
+  "efecto_previo_mismo_producto_pp": {
+    "efecto": 29.2933622983725,
+    "ic_inf": 22.88191112691188,
+    "ic_sup": 35.70481346983312
+  },
+  "pct_defectos_en_rachas_de_3_o_mas": 42.143432715551974,
+  "pct_defectos_aislados": 40.531829170024174
+}

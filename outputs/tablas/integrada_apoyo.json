@@ -1,0 +1,41 @@
+{
+  "rollos_con_comprobacion": 1727,
+  "de_ellos_en_septiembre": 62,
+  "pct_marca_se_corre": 19.687319050376374,
+  "rollos_marca_se_corre": 340,
+  "pct_de_ellos_retenidos": 10.712217718587146,
+  "primera_fecha": "2025-09-19",
+  "oct_dic_pct_con_comprobacion_por_espesor": {
+    "≤1.5": 78.5,
+    "1.5–2": 31.0,
+    "2–2.5": 16.1,
+    "2.5–3": 23.8,
+    "3–4": 17.4,
+    "4–6": 6.3,
+    ">6": 5.3
+  },
+  "oct_dic_producto_min_max_(>=100 rollos)": [
+    0.0,
+    86.7816091954023
+  ],
+  "inspector_crudo_mala_condicion": 8.728157088812827,
+  "inspector_crudo_sin_mala_condicion": 4.561350618028339,
+  "mala_condicion_por_mes": {
+    "1": 19.8,
+    "2": 26.9,
+    "3": 24.9,
+    "4": 16.5,
+    "5": 17.9,
+    "6": 15.6,
+    "7": 23.8,
+    "8": 25.0,
+    "9": 35.4,
+    "10": 29.4,
+    "11": 39.0,
+    "12": 44.2
+  },
+  "rollos_en_regresiones": {
+    "todos": 42643,
+    "con_cuña_o_corona": 41556
+  }
+}

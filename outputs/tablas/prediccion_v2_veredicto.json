@@ -1,0 +1,13 @@
+{
+  "ganancia_R2_modelo": 0.05616038199496394,
+  "ganancia_R2_regla": -0.04663110075506147,
+  "ganancia_R2_formula": -0.03488522816603386,
+  "mejora_MAE_agrupada_kN": 4.177580523838728,
+  "particiones_que_mejoran": 5,
+  "mejora_MAE_temporal_kN": 2.1016887855752486,
+  "es_regla": false,
+  "predice_suficiente": true,
+  "exito": true,
+  "mejora_vs_ref_producto_agrupada_kN": 1.4761605635062978,
+  "mejora_vs_ref_producto_temporal_kN": -2.033301434969104
+}
