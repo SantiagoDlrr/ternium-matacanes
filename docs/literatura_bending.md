@@ -10,8 +10,8 @@ del texto del PDF o del resumen publicado. Las páginas son las **impresas en el
 impreso, se indica la página del PDF. En Schlang et al. (1999) y Lee (2003) las páginas citadas son las del PDF
 (1–6 y 1–5).
 
-**Advertencia.** Todas las fuentes nuevas están pendientes de revisión humana. Hay que cotejarlas en
-`articulo/VERIFICAR_REFERENCIAS.md` antes de citarlas en el artículo.
+**Advertencia.** Todas las fuentes nuevas están pendientes de revisión humana. Hay que cotejarlas con su PDF
+antes de citarlas en el artículo.
 
 ---
 
