@@ -27,10 +27,11 @@ dentro del rango ya operado, que no detiene la producción.
       La banda y la duración son convenciones del equipo, sin respaldo en los datos de 2025; se confirman con Ternium
       antes del primer rollo y, si el ruido de la señal en régimen supera la banda, esta se amplía a dos desviaciones
       estándar de ese ruido, sin comparar los brazos. No usamos $|\Y|$ como resultado primario porque baja por
-      construcción cuando el preset se acerca al valor final; queda como comprobación de que el cambio se aplicó. La
-      reducción mínima que vale la pena es de 10~m por rollo, la que Charlier et al.~\cite{charlier2002} reportan al
-      mejorar su preset. Se adopta el recentrado si la reducción estimada es de al menos 10~m, su intervalo de 95\,\%
-      excluye el cero y ningún indicador secundario (defecto físico, resultado de la comprobación de enrollado,
+      construcción cuando el preset se acerca al valor final; queda como comprobación de que el cambio se aplicó. Como
+      referencia tomamos una reducción de 10~m por rollo, la que Charlier et al.~\cite{charlier2002} observaron al
+      mejorar su preset; la reducción mínima que justifique el cambio se confirma con Ternium, igual que la banda. Los
+      10~m son el efecto con el que se dimensiona la prueba, no un umbral que la estimación deba superar: se adopta el
+      recentrado si el intervalo de 95\,\% de la reducción excluye el cero y ningún indicador secundario (defecto físico, resultado de la comprobación de enrollado,
       elongación y, si se instala, planeza de salida) empeora más que un margen de no inferioridad acordado con
       Ternium~\cite{wellek2010}.
 \item \emph{Volumen.} Rollos por brazo: $n = 2\,(z_{0.975}+z_{0.80})^2 s^2/\delta^2 \approx 15.7\,s^2/\delta^2$, con
